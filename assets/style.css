@@ -338,3 +338,8 @@ body{overflow-x:clip}
 .others h3::after{content:" →";font-family:var(--sans);font-size:.9rem;opacity:.6}
 .dark .offer .item,.dark .others a,.dark .pack{border-top-color:rgba(255,255,255,.15)}
 .alt .offer .item,.alt .others a,.alt .pack{background:none}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.trio .ph{aspect-ratio:4/5}
+.ph.paper-ph{background:#967b60}
+.ph.paper-ph::before{color:rgba(247,243,238,.85);font-size:1.4rem;letter-spacing:.04em}
+@media (max-width:760px){.trio{grid-template-columns:1fr 1fr}.trio .ph:first-child{grid-column:span 2;aspect-ratio:5/4}}
