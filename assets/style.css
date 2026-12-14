@@ -1,12 +1,12 @@
 /* EPIC Weddings — estil comú */
 :root{
-  --ivory:#F7F3EE;
-  --sand:#EDE5DA;
-  --ink:#1E1B18;
-  --muted:#6B625A;
-  --gold:#A8844E;
-  --gold-soft:#D9C3A0;
-  --line:#DCD2C5;
+  --ivory:#F1EDE7;
+  --sand:#E6DFD5;
+  --ink:#1A1816;
+  --muted:#6E655D;
+  --gold:#8C7362;
+  --gold-soft:#D8C8B6;
+  --line:#D6CCC0;
   --white:#FFFFFF;
   --serif:"Cormorant Garamond", Georgia, serif;
   --sans:"Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -250,3 +250,9 @@ body{overflow-x:clip}
 /* Selector d'idioma */
 .nav li.lang a{font-size:.72rem;opacity:.8}
 .nav li.lang a:hover{opacity:1}
+
+/* Estil editorial (referències de l'Isaac): pedra càlida, taupe, títols en majúscula amb un toc cal·ligràfic */
+.section-head h2,.intro-grid h2,.cta h2{text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.15}
+.section-head .eyebrow,.intro-grid .eyebrow,.cta .eyebrow{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.02em;font-size:1.55rem;color:var(--gold)}
+.hero h1{letter-spacing:.02em}
+.btn{letter-spacing:.2em}
