@@ -263,3 +263,61 @@ body{overflow-x:clip}
 .hero-photo .hero-inner{padding:0 0 8vh}
 .hero-photo h1{font-size:clamp(2rem,4.2vw,3.4rem);margin:0 0 1.6rem}
 .hero-photo .btn{padding:.85rem 1.8rem}
+
+/* ---------- Moviment (scroll) ---------- */
+.hero .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;will-change:transform;transform-origin:50% 40%}
+.hero.has-img.js-bg{background:none!important}
+.hero::after{z-index:1}
+.hero-inner{will-change:transform,opacity}
+
+/* Tour del dia */
+.tour{height:560vh;position:relative;background:#0e0c0b}
+.tour-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.tour .scene{position:absolute;inset:0;opacity:0;will-change:opacity}
+.tour .scene:first-child{opacity:1}
+.tour .scene img{width:100%;height:100%;object-fit:cover;transform-origin:var(--o,50% 50%);will-change:transform}
+.tour .scene.paper{background:var(--sand);display:grid;place-items:center}
+.tour .scene.paper img{width:min(46vh,70vw);height:auto;aspect-ratio:1;object-fit:contain}
+.tour-pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,12,11,0) 55%,rgba(14,12,11,.55) 100%)}
+.tour .cap{position:absolute;left:0;right:0;bottom:11vh;z-index:2;text-align:center;color:var(--white);opacity:0;will-change:opacity,transform;padding:0 6vw}
+.tour .cap span{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--gold-soft)}
+.tour .cap h2{font-size:clamp(1.6rem,3.4vw,2.6rem);text-transform:uppercase;letter-spacing:.08em;margin-top:.3rem;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.tour .cap.dark{color:var(--ink)}.tour .cap.dark span{color:var(--gold)}.tour .cap.dark h2{text-shadow:none}
+.tour-dots{position:absolute;right:26px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:10px}
+.tour-dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.35);transition:.3s}
+.tour-dots i.on{background:var(--white);transform:scale(1.4)}
+.tour-dots.dark i{background:rgba(26,24,22,.25)}.tour-dots.dark i.on{background:var(--ink)}
+
+/* Zoom suau de les fotos en entrar */
+.zoomable img{transform:scale(var(--z,1));will-change:transform;transition:none}
+
+/* Serveis integrats: files editorials, sense targetes */
+.services{display:flex;flex-direction:column;gap:clamp(3rem,8vw,7rem)}
+.service{background:none;display:grid;grid-template-columns:7fr 5fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}
+.service:hover{transform:none;box-shadow:none}
+.service:nth-child(even) .ph{order:2}
+.service .ph{aspect-ratio:5/4}
+.service .body{padding:0;max-width:420px}
+.service .num{font-size:1.4rem}
+.service h3{font-size:clamp(2rem,3.4vw,2.8rem);text-transform:uppercase;letter-spacing:.05em}
+.service .more{display:inline-block;border-bottom:1px solid currentColor;padding-bottom:3px;align-self:flex-start}
+.service .ph.dark-ph{background:#1d1a17}
+
+/* Menú més fi */
+.nav ul{gap:1.7rem}
+.nav ul a{font-size:.7rem;letter-spacing:.22em}
+.nav .btn{padding:.55rem 1.1rem;font-size:.66rem}
+.menu-toggle{width:22px;height:14px}
+.menu-toggle span:nth-child(1){top:0}.menu-toggle span:nth-child(2){top:6.5px;width:70%;left:auto}.menu-toggle span:nth-child(3){top:13px}
+
+@media (max-width:760px){
+  .service{grid-template-columns:1fr;gap:1.4rem}
+  .service:nth-child(even) .ph{order:0}
+  .service .ph{aspect-ratio:4/5}
+  .tour-dots{right:14px}
+}
+@media (prefers-reduced-motion:reduce){.tour{height:auto}.tour-pin{position:relative}}
+.tour .scene.paper{background:#967b60}
+.tour .scene.paper img{width:auto;height:min(78vh,120vw);aspect-ratio:auto;object-fit:contain}
+.service:nth-child(even){grid-template-columns:5fr 7fr}
+@media (max-width:760px){.service:nth-child(even){grid-template-columns:1fr}}
