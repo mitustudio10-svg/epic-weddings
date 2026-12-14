@@ -169,6 +169,32 @@
     });
   }
 
+
+  // ---------- Botons i contacte configurats des del CRM (pestanya Web) ----------
+  (function () {
+    var crm = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8797' : 'https://epic-crm.mitustudio10.workers.dev';
+    fetch(crm + '/api/public/web').then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+      if (!c) return;
+      var es = document.documentElement.lang === 'es';
+      if (c.correu) document.querySelectorAll('a[data-cfg="correu"], a[href^="mailto:"]').forEach(function (a) { a.href = 'mailto:' + c.correu; if (/@/.test(a.textContent)) a.textContent = c.correu; });
+      var tel = String(c.whatsapp || '').replace(/\D/g, ''); if (tel.length === 9) tel = '34' + tel;
+      if (tel) document.querySelectorAll('a[data-cfg="whatsapp"]').forEach(function (a) { a.href = 'https://wa.me/' + tel; a.parentNode.hidden = false; });
+      if (c.instagram) document.querySelectorAll('a[data-cfg="instagram"]').forEach(function (a) {
+        a.href = /^https?:/.test(c.instagram) ? c.instagram : 'https://instagram.com/' + c.instagram.replace(/^@/, '');
+        a.textContent = 'Instagram'; a.parentNode.hidden = false;
+      });
+      var txt = es ? c.boto_es : c.boto_ca;
+      if (txt) document.querySelectorAll('.nav .btn').forEach(function (b) { b.textContent = txt; });
+      if (tel && c.mostrar_whatsapp) {
+        var w = document.createElement('a');
+        w.className = 'wa-flota'; w.href = 'https://wa.me/' + tel; w.target = '_blank'; w.rel = 'noopener';
+        w.setAttribute('aria-label', 'WhatsApp');
+        w.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.2L3.3 20.8l4.5-1.2A8.7 8.7 0 1 0 12 3.2z"/><path d="M9 8.4c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.1-.2.3 0 .5.4.7 1.5 1.8 2.3 2.2.2.1.4.1.5-.1l.5-.6c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .5-.3 1.3-1 1.6-.6.3-1.6.4-3.5-.6-2.2-1.2-3.4-3.3-3.6-3.7-.2-.4-.8-1.4-.3-2.4z" fill="currentColor" stroke="none"/></svg>';
+        document.body.appendChild(w);
+      }
+    }).catch(function () {});
+  })();
+
   // Any al peu
   var y = document.getElementById('any');
   if (y) y.textContent = new Date().getFullYear();
