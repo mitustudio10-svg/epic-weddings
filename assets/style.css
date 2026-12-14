@@ -246,3 +246,7 @@ body{overflow-x:clip}
 .hero h1,.hero p{text-shadow:0 2px 24px rgba(0,0,0,.35)}
 .hero em.script{color:var(--gold-soft)}
 .chips label{position:relative}
+
+/* Selector d'idioma */
+.nav li.lang a{font-size:.72rem;opacity:.8}
+.nav li.lang a:hover{opacity:1}
