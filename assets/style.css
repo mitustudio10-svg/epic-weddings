@@ -343,3 +343,27 @@ body{overflow-x:clip}
 .ph.paper-ph{background:#967b60}
 .ph.paper-ph::before{color:rgba(247,243,238,.85);font-size:1.4rem;letter-spacing:.04em}
 @media (max-width:760px){.trio{grid-template-columns:1fr 1fr}.trio .ph:first-child{grid-column:span 2;aspect-ratio:5/4}}
+
+/* Formulari de casament (va al CRM) */
+.parany{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-ajuda{color:var(--muted);font-size:.92rem;margin:-.2rem 0 .9rem}
+.tries{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.tria{border-bottom:1px solid var(--line);padding:.9rem 0}
+.tria label{margin:0;cursor:pointer;text-transform:none;letter-spacing:0}
+.tria input{position:absolute;opacity:0;pointer-events:none}
+.tria-cap{display:flex!important;align-items:center;gap:.9rem;position:relative;color:var(--ink)}
+.tria-cap span{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.tria-cap b{font-family:var(--serif);font-weight:400;font-size:1.4rem;text-transform:uppercase;letter-spacing:.05em}
+.tria-cap small{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.tria-cap::before{content:"";width:18px;height:18px;border:1px solid var(--ink);flex:none;transition:.2s}
+.tria-cap:has(input:checked)::before{background:var(--ink);box-shadow:inset 0 0 0 3px var(--ivory)}
+.marcs{display:none;flex-wrap:wrap;gap:.5rem;padding:.9rem 0 .2rem 1.9rem}
+.tria:has(.tria-cap input:checked) .marcs{display:flex}
+.marcs label{position:relative}
+.marcs span{display:inline-block;border:1px solid var(--line);padding:.45rem .95rem;font-size:.82rem;color:var(--ink);transition:.25s;border-radius:30px}
+.marcs input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.consent{display:flex!important;gap:.7rem;align-items:flex-start;text-transform:none!important;letter-spacing:0!important;font-size:.85rem!important;margin-top:1.6rem!important;cursor:pointer}
+.consent input{width:auto!important;margin-top:.25rem;accent-color:var(--gold)}
+.form-note.ok{color:#5F7F62}.form-note.ko{color:#a5473b}
+.form-gracies{padding:2rem 0}
+.form-gracies h3{font-size:2rem;margin-bottom:.8rem}

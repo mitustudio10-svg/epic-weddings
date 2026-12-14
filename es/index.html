@@ -162,29 +162,52 @@
       <p>Contadnos cuándo y dónde os casáis y qué os gustaría. Os responderemos con una propuesta a medida.</p>
       <p>También podéis escribirnos directamente a <a href="mailto:epicweddings.team@gmail.com">epicweddings.team@gmail.com</a>.</p>
     </div>
-    <form class="reveal" action="https://formsubmit.co/epicweddings.team@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="Nueva solicitud desde la web de EPIC Weddings (ES)">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <form class="reveal" id="form-casament" novalidate>
+      <input type="text" name="web" class="parany" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="row">
-        <div><label for="nom">Nombres de la pareja</label><input id="nom" name="noms" required></div>
-        <div><label for="email">Correo electrónico</label><input id="email" type="email" name="email" required></div>
+        <div><label for="nom1">Nombre y apellidos</label><input id="nom1" name="nom1" required autocomplete="name"></div>
+        <div><label for="nom2">Y tu pareja</label><input id="nom2" name="nom2"></div>
       </div>
       <div class="row">
-        <div><label for="tel">Teléfono</label><input id="tel" type="tel" name="telefon"></div>
+        <div><label for="email">Correo electrónico</label><input id="email" type="email" name="correu" required autocomplete="email"></div>
+        <div><label for="tel">Teléfono</label><input id="tel" type="tel" name="telefon" autocomplete="tel"></div>
+      </div>
+      <div class="row">
         <div><label for="data">Fecha de la boda</label><input id="data" type="date" name="data"></div>
+        <div><label for="data_text">Si aún no la tenéis</label><input id="data_text" name="data_text" placeholder="Ej.: primavera de 2027"></div>
       </div>
-      <label for="lloc">Lugar / finca</label><input id="lloc" name="lloc">
-      <label>Qué os interesa</label>
-      <div class="chips">
-        <label><input type="checkbox" name="serveis" value="filmmaker"><span>Vídeo</span></label>
-        <label><input type="checkbox" name="serveis" value="fotografia"><span>Fotografía</span></label>
-        <label><input type="checkbox" name="serveis" value="festa-360"><span>Fiesta y 360</span></label>
-        <label><input type="checkbox" name="serveis" value="papereria"><span>Papelería</span></label>
+      <div class="row">
+        <div><label for="lloc">Finca o espacio</label><input id="lloc" name="lloc"></div>
+        <div><label for="poblacio">Población</label><input id="poblacio" name="poblacio"></div>
+      </div>
+      <div class="row">
+        <div><label for="convidats">Invitados (aprox.)</label><input id="convidats" type="number" min="1" name="convidats" inputmode="numeric"></div>
+        <div></div>
+      </div>
+      <label>Qué os gustaría</label>
+      <p class="form-ajuda">Elegid los servicios y, si queréis, lo que os apetece de cada uno. Nos ajustamos a lo que necesitéis.</p>
+      <div class="tries">
+        <div class="tria">
+          <label class="tria-cap"><input type="checkbox" name="serveis" value="filmmaker"><span><b>Vídeo</b><small>Izako Productions</small></span></label>
+          <div class="marcs"><label><input type="checkbox" name="op-filmmaker" value="pelicula"><span>Película de la boda</span></label><label><input type="checkbox" name="op-filmmaker" value="trailer"><span>Tráiler</span></label><label><input type="checkbox" name="op-filmmaker" value="reels"><span>Reels para redes</span></label><label><input type="checkbox" name="op-filmmaker" value="dron"><span>Dron</span></label><label><input type="checkbox" name="op-filmmaker" value="brut"><span>Material en bruto</span></label></div>
+        </div>
+        <div class="tria">
+          <label class="tria-cap"><input type="checkbox" name="serveis" value="fotografia"><span><b>Fotografía</b><small>Sònia Solís</small></span></label>
+          <div class="marcs"><label><input type="checkbox" name="op-fotografia" value="reportatge"><span>Reportaje de todo el día</span></label><label><input type="checkbox" name="op-fotografia" value="preparatius"><span>Preparativos</span></label><label><input type="checkbox" name="op-fotografia" value="cerimonia"><span>Ceremonia y banquete</span></label><label><input type="checkbox" name="op-fotografia" value="parella"><span>Sesión de pareja</span></label></div>
+        </div>
+        <div class="tria">
+          <label class="tria-cap"><input type="checkbox" name="serveis" value="festa-360"><span><b>Fiesta y 360</b><small>IM Events</small></span></label>
+          <div class="marcs"><label><input type="checkbox" name="op-festa-360" value="videobooth"><span>Videobooth 360</span></label><label><input type="checkbox" name="op-festa-360" value="espejo"><span>Fotomatón espejo mágico</span></label><label><input type="checkbox" name="op-festa-360" value="glitter"><span>Glitter Bar</span></label><label><input type="checkbox" name="op-festa-360" value="audiollibre"><span>Audiolibro</span></label><label><input type="checkbox" name="op-festa-360" value="party"><span>Party Pack</span></label><label><input type="checkbox" name="op-festa-360" value="co2"><span>Pistola CO2</span></label></div>
+        </div>
+        <div class="tria">
+          <label class="tria-cap"><input type="checkbox" name="serveis" value="papereria"><span><b>Papelería</b><small>Ñooma Atelier</small></span></label>
+          <div class="marcs"><label><input type="checkbox" name="op-papereria" value="invitacions"><span>Invitaciones</span></label><label><input type="checkbox" name="op-papereria" value="menus"><span>Menús</span></label><label><input type="checkbox" name="op-papereria" value="marcasitis"><span>Marcasitios</span></label><label><input type="checkbox" name="op-papereria" value="meseros"><span>Meseros</span></label><label><input type="checkbox" name="op-papereria" value="seating"><span>Seating plan</span></label><label><input type="checkbox" name="op-papereria" value="postals"><span>Postales de agradecimiento</span></label><label><input type="checkbox" name="op-papereria" value="disseny"><span>Diseño personalizado</span></label></div>
+        </div>
       </div>
       <label for="msg">Contadnos un poco más</label><textarea id="msg" name="missatge"></textarea>
+      <label class="consent"><input type="checkbox" name="accepto" required><span>Acepto que EPIC Weddings use estos datos solo para responder a esta solicitud.</span></label>
       <button class="btn gold" type="submit">Enviar</button>
-      <p class="form-note">Os responderemos en menos de 48 horas.</p>
+      <p class="form-note" id="form-estat">Os responderemos en menos de 48 horas.</p>
     </form>
   </div>
 </section>
