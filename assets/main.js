@@ -130,8 +130,8 @@
     var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     var CRM = local ? 'http://localhost:8797' : 'https://epic-crm.mitustudio10.workers.dev';
     var es = document.documentElement.lang === 'es';
-    var T = es ? { falta: 'Falta el nombre, un correo válido y al menos un servicio.', accepta: 'Marcad la casilla de privacidad para poder enviarlo.', envia: 'Enviando…', ok: '¡Gracias! Os responderemos en menos de 48 horas.', ko: 'No se ha podido enviar. Escribidnos a epicweddings.team@gmail.com', titol: '¡Gracias!', text: 'Hemos recibido vuestra solicitud. Os escribiremos en menos de 48 horas.' }
-                 : { falta: 'Falten el nom, un correu vàlid i almenys un servei.', accepta: 'Marqueu la casella de privacitat per poder enviar-ho.', envia: 'Enviant…', ok: 'Gràcies! Us respondrem en menys de 48 hores.', ko: "No s'ha pogut enviar. Escriviu-nos a epicweddings.team@gmail.com", titol: 'Gràcies!', text: 'Hem rebut la vostra sol·licitud. Us escriurem en menys de 48 hores.' };
+    var T = es ? { falta: 'Falta el nombre, un correo válido, un WhatsApp y al menos un servicio.', accepta: 'Marcad la casilla de privacidad para poder enviarlo.', envia: 'Enviando…', ok: '¡Gracias! Os responderemos en menos de 48 horas.', ko: 'No se ha podido enviar. Escribidnos a epicweddings.team@gmail.com', titol: '¡Gracias!', text: 'Hemos recibido vuestra solicitud. Os escribiremos en menos de 48 horas.' }
+                 : { falta: 'Falten el nom, un correu vàlid, un WhatsApp i almenys un servei.', accepta: 'Marqueu la casella de privacitat per poder enviar-ho.', envia: 'Enviant…', ok: 'Gràcies! Us respondrem en menys de 48 hores.', ko: "No s'ha pogut enviar. Escriviu-nos a epicweddings.team@gmail.com", titol: 'Gràcies!', text: 'Hem rebut la vostra sol·licitud. Us escriurem en menys de 48 hores.' };
     var estat = document.getElementById('form-estat');
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -142,7 +142,7 @@
         convidats: fd.get('convidats'), missatge: fd.get('missatge'), serveis: serveis, opcions: {} };
       serveis.forEach(function (s) { d.opcions[s] = fd.getAll('op-' + s); });
       estat.className = 'form-note';
-      if (!d.nom1 || !/@/.test(d.correu || '') || !serveis.length) { estat.textContent = T.falta; estat.className = 'form-note ko'; return; }
+      if (!d.nom1 || !/@/.test(d.correu || '') || String(d.telefon || '').replace(/\D/g, '').length < 9 || !serveis.length) { estat.textContent = T.falta; estat.className = 'form-note ko'; return; }
       if (!fd.get('accepto')) { estat.textContent = T.accepta; estat.className = 'form-note ko'; return; }
       var boto = form.querySelector('button[type="submit"]'); boto.disabled = true; estat.textContent = T.envia;
       var gracies = function () {
