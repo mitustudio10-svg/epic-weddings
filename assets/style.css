@@ -321,3 +321,20 @@ body{overflow-x:clip}
 .tour .scene.paper img{width:auto;height:min(78vh,120vw);aspect-ratio:auto;object-fit:contain}
 .service:nth-child(even){grid-template-columns:5fr 7fr}
 @media (max-width:760px){.service:nth-child(even){grid-template-columns:1fr}}
+
+/* Pàgines de servei: blocs integrats, només línies fines */
+.site-header.solid{background:rgba(241,237,231,.94)}
+.offer{gap:0 3.5rem}
+.offer .item{background:none;padding:2rem 0 2.6rem;border-top:1px solid var(--line)}
+.offer h3{text-transform:uppercase;letter-spacing:.05em;font-size:1.4rem}
+.packs{gap:0 3.5rem}
+.pack,.pack.featured{background:none;border:0;border-top:1px solid var(--line);box-shadow:none;padding:2.2rem 0 0}
+.pack.featured{border-top-color:var(--gold)}
+.pack h3{text-transform:uppercase;letter-spacing:.05em}
+.others{gap:0 3.5rem}
+.others a{background:none;padding:1.8rem 0;border-top:1px solid var(--line)}
+.others a:hover{background:none;color:var(--gold)}
+.others h3{text-transform:uppercase;letter-spacing:.05em;font-size:1.35rem}
+.others h3::after{content:" →";font-family:var(--sans);font-size:.9rem;opacity:.6}
+.dark .offer .item,.dark .others a,.dark .pack{border-top-color:rgba(255,255,255,.15)}
+.alt .offer .item,.alt .others a,.alt .pack{background:none}
