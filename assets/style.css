@@ -430,3 +430,12 @@ form select option{color:var(--ink)}
 .hero-dark .site-header:not(.solid) .logo:hover .logo-txt{color:var(--gold-soft)}
 .hero h1 em.script{display:block;font-size:.62em;line-height:1.15;margin-top:.15em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.25)}
 @media (max-width:860px){.logo-txt{font-size:.82rem;letter-spacing:.22em}}
+
+/* escena de papereria amb foto real */
+.tour .scene.paper{background:#000;display:block}
+.tour .scene.paper img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+/* galeria de 5 (papereria): dues files netes */
+@media (min-width:761px){
+.gallery.g5 .ph:nth-child(-n+3){grid-column:span 2;grid-row:span 3}
+.gallery.g5 .ph:nth-child(n+4){grid-column:span 3;grid-row:span 3}
+}
