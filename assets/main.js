@@ -68,7 +68,8 @@
 
   // Zoom suau a les fotos de la resta de la pàgina
   var zooms = [];
-  document.querySelectorAll('.ph img, .split .ph img').forEach(function (img) {
+  // (desactivat: tant de zoom cansava; les fotos ara només apareixen amb el fos de .reveal)
+  [].forEach(function (img) {
     var box = img.parentNode;
     if (box.closest('.tour')) return;
     box.classList.add('zoomable'); zooms.push(box);
@@ -97,7 +98,7 @@
           var s;
           if (i === 0) s = 1 + 2.4 * ease(clamp(t / 1.05));            // capbussada als anells
           else if (scenes[i].classList.contains('paper')) s = 0.92 + 0.08 * ease(clamp((t + 0.22) / 0.8));
-          else s = 1.22 - 0.22 * ease(clamp((t + 0.22) / 1.1));          // arriba i s'atura
+          else s = 1;                                                     // les altres escenes, sense zoom
           img.style.transform = 'scale(' + s + ')';
         }
         var c = caps[i];
