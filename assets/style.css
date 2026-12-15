@@ -442,3 +442,4 @@ form select option{color:var(--ink)}
 
 /* packs al formulari */
 .marcs label.pk span{border-color:var(--gold,#b08d57);font-weight:500}
+.marcs label.pk .pk-inc{display:block;font-size:.72em;opacity:.75;margin-top:2px;font-weight:300;letter-spacing:0;text-transform:none}

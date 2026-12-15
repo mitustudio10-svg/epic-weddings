@@ -226,7 +226,8 @@
         var ops = cat.filter(function (o) { return o.servei === sv; });
         if (!marcs || !ops.length) return;
         marcs.innerHTML = ops.map(function (o) {
-          return '<label' + (o.pack ? ' class="pk"' : '') + '><input type="checkbox" name="op-' + sv + '" value="' + esc(o.clau) + '"><span>' + (o.pack ? (es ? 'Pack · ' : 'Pack · ') : '') + esc(o.nom.replace(/^pack\s+/i, '')) + '</span></label>';
+          var inc = o.pack && o.inclou && o.inclou.length ? '<small class="pk-inc">' + (es ? 'Incluye: ' : 'Inclou: ') + esc(o.inclou.join(' · ')) + '</small>' : '';
+          return '<label' + (o.pack ? ' class="pk"' : '') + '><input type="checkbox" name="op-' + sv + '" value="' + esc(o.clau) + '"><span>' + (o.pack ? 'Pack · ' : '') + esc(o.nom.replace(/^pack\s+/i, '')) + inc + '</span></label>';
         }).join('');
       });
     }).catch(function () {});
