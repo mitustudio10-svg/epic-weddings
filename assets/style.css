@@ -396,3 +396,9 @@ body{overflow-x:clip}
 
 .sense-compromis{border-left:2px solid var(--gold);padding:.2rem 0 .2rem 1rem;margin-top:1.2rem}
 .sense-compromis b{font-weight:500;color:var(--ink)}
+
+/* logo en imatge: sobre fons fosc (capçalera damunt la foto i peu); en fons clar, el logo de text */
+.logo-img{display:none;height:auto}
+.hero-dark .site-header:not(.solid) .logo-img{display:block;width:124px;filter:drop-shadow(0 1px 8px rgba(0,0,0,.45))}
+footer .logo-img{display:block;width:150px}
+.hero-dark .site-header:not(.solid) .logo b,.hero-dark .site-header:not(.solid) .logo i,footer .logo b,footer .logo i{display:none}
