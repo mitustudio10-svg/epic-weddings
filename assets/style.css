@@ -439,3 +439,6 @@ form select option{color:var(--ink)}
 .gallery.g5 .ph:nth-child(-n+3){grid-column:span 2;grid-row:span 3}
 .gallery.g5 .ph:nth-child(n+4){grid-column:span 3;grid-row:span 3}
 }
+
+/* packs al formulari */
+.marcs label.pk span{border-color:var(--gold,#b08d57);font-weight:500}

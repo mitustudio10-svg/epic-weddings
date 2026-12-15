@@ -212,6 +212,26 @@
   }
 
 
+  // ---------- Opcions del formulari: les agafa del catàleg del CRM (packs i opcions actius) ----------
+  (function () {
+    var trias = document.querySelectorAll('.tries .tria');
+    if (!trias.length) return;
+    var crm = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8797' : 'https://epic-crm.mitustudio10.workers.dev';
+    var es = document.documentElement.lang === 'es';
+    var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    fetch(crm + '/api/public/cataleg').then(function (r) { return r.ok ? r.json() : null; }).then(function (cat) {
+      if (!cat || !cat.length) return; // si el CRM no respon, es queden les opcions de sempre
+      trias.forEach(function (t) {
+        var sv = t.querySelector('input[name=serveis]').value, marcs = t.querySelector('.marcs');
+        var ops = cat.filter(function (o) { return o.servei === sv; });
+        if (!marcs || !ops.length) return;
+        marcs.innerHTML = ops.map(function (o) {
+          return '<label' + (o.pack ? ' class="pk"' : '') + '><input type="checkbox" name="op-' + sv + '" value="' + esc(o.clau) + '"><span>' + (o.pack ? (es ? 'Pack · ' : 'Pack · ') : '') + esc(o.nom.replace(/^pack\s+/i, '')) + '</span></label>';
+        }).join('');
+      });
+    }).catch(function () {});
+  })();
+
   // ---------- Botons i contacte configurats des del CRM (pestanya Web) ----------
   (function () {
     var crm = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8797' : 'https://epic-crm.mitustudio10.workers.dev';
