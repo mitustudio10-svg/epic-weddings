@@ -419,3 +419,14 @@ form select option{color:var(--ink)}
 
 .gallery{grid-auto-flow:dense}
 .gallery .ph img{width:100%;height:100%;object-fit:cover}
+
+/* capçalera: EPIC Weddings escrit, amb la lletra del menú */
+.site-header .logo{flex-direction:row}
+.logo-txt{font-family:var(--sans);font-weight:400;font-size:.95rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink);position:relative;padding:4px 0;transition:color .3s;white-space:nowrap}
+.logo-txt::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.logo:hover .logo-txt::after{width:100%}
+.logo:hover .logo-txt{color:var(--gold)}
+.hero-dark .site-header:not(.solid) .logo-txt{color:var(--white);text-shadow:0 1px 10px rgba(0,0,0,.3)}
+.hero-dark .site-header:not(.solid) .logo:hover .logo-txt{color:var(--gold-soft)}
+.hero h1 em.script{display:block;font-size:.62em;line-height:1.15;margin-top:.15em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.25)}
+@media (max-width:860px){.logo-txt{font-size:.82rem;letter-spacing:.22em}}
