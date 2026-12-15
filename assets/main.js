@@ -240,3 +240,5 @@
   var y = document.getElementById('any');
   if (y) y.textContent = new Date().getFullYear();
 })();
+// hora sense triar en gris (per als navegadors sense :has)
+(function () { var h = document.getElementById('hora'); if (!h) return; var f = function () { h.classList.toggle('buit', !h.value); }; h.addEventListener('change', f); f(); })();

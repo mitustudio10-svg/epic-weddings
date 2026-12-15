@@ -412,3 +412,7 @@ form select:focus{border-color:var(--gold)}
 .form-ajuda,.form-note{color:#544C45}
 .dia-boto{font-weight:400;border-bottom-color:#B9AC9C}
 .contact .info p{color:#544C45}
+/* hora sense triar: clareta com «Trieu el dia» */
+form select{background-image:linear-gradient(45deg,transparent 50%,#A39788 50%),linear-gradient(135deg,#A39788 50%,transparent 50%)}
+form select:has(option[value=""]:checked),form select.buit{color:#8C8178}
+form select option{color:var(--ink)}
