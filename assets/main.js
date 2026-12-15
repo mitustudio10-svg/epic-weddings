@@ -179,7 +179,7 @@
       var fd = new FormData(form);
       var serveis = fd.getAll('serveis');
       var d = { web: fd.get('web'), nom1: fd.get('nom1'), nom2: fd.get('nom2'), correu: fd.get('correu'), telefon: fd.get('telefon'),
-        data: fd.get('data'), data_text: fd.get('data_text'), lloc: fd.get('lloc'), poblacio: fd.get('poblacio'),
+        data: fd.get('data'), hora: fd.get('hora'), data_text: fd.get('data_text'), lloc: fd.get('lloc'), poblacio: fd.get('poblacio'),
         convidats: fd.get('convidats'), missatge: fd.get('missatge'), serveis: serveis, opcions: {} };
       serveis.forEach(function (s) { d.opcions[s] = fd.getAll('op-' + s); });
       estat.className = 'form-note';
