@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* Si s'obre com a app des de la pantalla d'inici, va al CRM */
-if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone) location.replace('https://epic-crm.mitustudio10.workers.dev/');</script>
+if (/[?&]web=1/.test(location.search)) sessionStorage.setItem('epic_web', '1'); if (!sessionStorage.getItem('epic_web') && ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone)) location.replace('https://epic-crm.mitustudio10.workers.dev/');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Papereria de casament · Ñooma Atelier · EPIC Weddings</title>
 <meta name="description" content="Invitacions, menús, meseros, seating plan i postals d'agraïment. Ñooma Atelier, papereria per a casaments dins d'EPIC Weddings.">
