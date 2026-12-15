@@ -124,6 +124,47 @@
   frame();
 
 
+  // ---------- Selector de data propi (el del navegador és lleig i diferent a cada mòbil) ----------
+  var campData = document.querySelector('#form-casament input[type="date"]');
+  if (campData) (function () {
+    var es = document.documentElement.lang === 'es', loc = es ? 'es-ES' : 'ca-ES';
+    var TX = es ? { tria: 'Elegid el día', treu: 'Borrar', tanca: 'Cerrar', ant: 'Mes anterior', seg: 'Mes siguiente', dies: ['L', 'M', 'X', 'J', 'V', 'S', 'D'] }
+                : { tria: 'Trieu el dia', treu: 'Esborrar', tanca: 'Tancar', ant: 'Mes anterior', seg: 'Mes següent', dies: ['Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds', 'Dg'] };
+    var amagat = document.createElement('input'); amagat.type = 'hidden'; amagat.name = campData.name;
+    var caixa = document.createElement('div'); caixa.className = 'dia-camp';
+    caixa.innerHTML = '<button type="button" class="dia-boto buit" id="' + campData.id + '" aria-haspopup="dialog" aria-expanded="false"><span>' + TX.tria + '</span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><div class="calendari" role="dialog"></div>';
+    campData.replaceWith(caixa); caixa.appendChild(amagat);
+    var boto = caixa.querySelector('.dia-boto'), cal = caixa.querySelector('.calendari');
+    var avui = new Date(); avui.setHours(0, 0, 0, 0);
+    var vist = new Date(avui.getFullYear(), avui.getMonth(), 1), triat = null;
+    var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    var pinta = function () {
+      var primer = (vist.getDay() + 6) % 7, dies = new Date(vist.getFullYear(), vist.getMonth() + 1, 0).getDate();
+      var h = '<div class="cal-cap"><button type="button" data-m="-1" aria-label="' + TX.ant + '"' + (vist <= new Date(avui.getFullYear(), avui.getMonth(), 1) ? ' disabled' : '') + '>‹</button><b>' + (function (t) { return t.charAt(0).toUpperCase() + t.slice(1); })(vist.toLocaleDateString(loc, { month: 'long', year: 'numeric' })) + '</b><button type="button" data-m="1" aria-label="' + TX.seg + '">›</button></div><div class="cal-graella">';
+      h += TX.dies.map(function (d) { return '<i>' + d + '</i>'; }).join('');
+      for (var i = 0; i < primer; i++) h += '<span></span>';
+      for (var d = 1; d <= dies; d++) {
+        var dt = new Date(vist.getFullYear(), vist.getMonth(), d), k = iso(dt);
+        h += '<button type="button" data-d="' + k + '" class="' + (dt.getDay() === 0 || dt.getDay() === 6 ? 'cap-de-setmana ' : '') + (triat === k ? 'triat' : '') + '"' + (dt < avui ? ' disabled' : '') + '>' + d + '</button>';
+      }
+      cal.innerHTML = h + '</div><div class="cal-peu"><button type="button" data-treu>' + TX.treu + '</button><button type="button" data-tanca>' + TX.tanca + '</button></div>';
+    };
+    var obre = function (o) { caixa.classList.toggle('obert', o); boto.setAttribute('aria-expanded', o); if (o) { pinta(); var r = cal.getBoundingClientRect(); if (r.bottom > innerHeight) scrollBy({ top: r.bottom - innerHeight + 16, behavior: 'smooth' }); } };
+    boto.addEventListener('click', function () { obre(!caixa.classList.contains('obert')); });
+    cal.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.m) { vist = new Date(vist.getFullYear(), vist.getMonth() + +b.dataset.m, 1); pinta(); return; }
+      if (b.hasAttribute('data-tanca')) return obre(false);
+      if (b.hasAttribute('data-treu')) triat = null; else if (b.dataset.d) triat = b.dataset.d; else return;
+      amagat.value = triat || '';
+      boto.classList.toggle('buit', !triat);
+      boto.querySelector('span').textContent = triat ? new Date(triat + 'T12:00:00').toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : TX.tria;
+      obre(false);
+    });
+    document.addEventListener('click', function (e) { if (!caixa.contains(e.target)) obre(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') obre(false); });
+  })();
+
   // ---------- Formulari de casament: va directe al CRM ----------
   var form = document.getElementById('form-casament');
   if (form) {
