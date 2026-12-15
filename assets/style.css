@@ -271,7 +271,7 @@ body{overflow-x:clip}
 .hero-inner{will-change:transform,opacity}
 
 /* Tour del dia */
-.tour{height:560vh;position:relative;background:#0e0c0b}
+.tour{height:560vh;position:relative;background:#0e0c0b;padding:0}
 .tour-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .tour .scene{position:absolute;inset:0;opacity:0;will-change:opacity}
 .tour .scene:first-child{opacity:1}
