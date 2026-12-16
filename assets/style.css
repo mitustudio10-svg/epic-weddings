@@ -473,3 +473,22 @@ form select option{color:var(--ink)}
 .ex-avis{flex-basis:100%;padding-left:1.65rem;font-size:.88rem;color:var(--gold);font-weight:500;letter-spacing:.02em}
 .ex.avisa .ex-avis{animation:avisa .9s}
 @keyframes avisa{0%,40%{color:var(--ink);font-weight:500}100%{color:var(--gold)}}
+
+/* packs: versió més elegant (marc fi doble, serif, detalls daurats) */
+.pk-tabs{gap:1rem}
+.marcs .pk-card{background:#FBF9F6;border:1px solid var(--line);padding:1.6rem 1.5rem 1.4rem;outline:1px solid var(--line);outline-offset:-7px;cursor:pointer;transition:transform .35s ease,box-shadow .35s ease,outline-color .35s}
+.marcs .pk-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(26,24,22,.35)}
+.pk-card small{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.02em;font-size:1.05rem;color:var(--gold)}
+.pk-card b{font-family:var(--serif);font-weight:400;font-size:1.75rem;text-transform:uppercase;letter-spacing:.12em;margin:.05rem 0 1rem;padding-bottom:.9rem;position:relative}
+.pk-card b::after{content:"";position:absolute;left:0;bottom:0;width:2.2rem;height:1px;background:var(--gold)}
+.pk-card ul{font-weight:300;font-size:.93rem;line-height:1.5}
+.pk-card li{border-top:0;padding:.38rem 0 .38rem 1.15rem}
+.pk-card li::before{width:5px;height:5px;top:.88rem;background:none;border:1px solid var(--gold);transform:rotate(45deg)}
+.pk-card.dest{background:var(--ink);outline-color:rgba(216,200,182,.35)}
+.pk-card.dest b::after{background:var(--gold-soft)}
+.pk-card.dest li::before{border-color:var(--gold-soft)}
+.pk-tag{top:-.7rem;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--gold-soft);border:1px solid var(--gold-soft);font-size:.62rem;letter-spacing:.26em;padding:.28rem .9rem}
+.pk-card::after{top:1.35rem;right:1.3rem;width:18px;height:18px;border-radius:50%;border-color:var(--gold);opacity:.8}
+.pk-card:has(input:checked){box-shadow:0 0 0 1px var(--gold),0 16px 34px -20px rgba(26,24,22,.45);outline-color:var(--gold)}
+.pk-card:has(input:checked)::after{border-radius:50%;line-height:17px;font-size:10px}
+.marcs .pk-tit{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.02em;font-size:1.25rem;color:var(--gold)}
