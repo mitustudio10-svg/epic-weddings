@@ -543,3 +543,33 @@ form select option{color:var(--ink)}
 .contacte-passos i{min-width:6.5rem}
 #form-casament legend{font-size:1.6rem}
 .marcs .ex,.ex-avis,#form-casament .form-ajuda,.pk-card ul{font-family:var(--sans)}
+
+/* ---------- Tour: només els anells; després, el dia en lateral ---------- */
+.tour{height:220vh}
+.dia-lat{position:relative;background:#0e0c0b;color:var(--white);padding:0}
+.lat-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:5vh}
+.lat-cap .eyebrow{color:var(--gold-soft)}
+.lat-cap h2{color:var(--white);margin-top:.4rem;font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.lat-tira{display:flex;align-items:flex-start;gap:clamp(18px,3vw,44px);padding:0 max(6vw,calc((100vw - 1200px)/2));width:max-content;will-change:transform}
+.lat-card{flex:none;width:min(30vw,40vh);margin:0}
+.lat-card:nth-child(even){margin-top:7vh}
+.lat-foto{overflow:hidden;aspect-ratio:3/4;background:#1c1916}
+.lat-foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.lat-card:hover .lat-foto img{transform:scale(1.04)}
+.lat-card figcaption{margin-top:14px}
+.lat-card figcaption span{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft)}
+.lat-card figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.25rem,1.8vw,1.6rem);margin-top:4px}
+.lat-barra{position:absolute;left:max(6vw,calc((100vw - 1200px)/2));right:max(6vw,calc((100vw - 1200px)/2));bottom:5vh;height:1px;background:rgba(255,255,255,.18)}
+.lat-barra i{display:block;height:100%;width:100%;background:var(--gold-soft);transform-origin:left;transform:scaleX(0)}
+@media (max-width:760px){
+  .lat-card{width:68vw}
+  .lat-card:nth-child(even){margin-top:4vh}
+  .lat-pin{gap:3vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .dia-lat{height:auto!important}.lat-pin{position:relative;height:auto;padding:12vh 0}
+  .lat-tira{width:auto;overflow-x:auto;transform:none!important}
+}
+.lat-pin{padding-top:64px;gap:4vh}
+.lat-card{width:min(24vw,36vh)}
+@media (max-width:760px){.lat-card{width:66vw}}

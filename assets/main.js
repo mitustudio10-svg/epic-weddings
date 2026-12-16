@@ -119,6 +119,20 @@
       box.style.setProperty('--z', (1.14 - 0.14 * ease(clamp(k * 1.6))).toFixed(4));
     });
   }
+  // El dia en lateral: l'scroll vertical mou la tira de fotos cap a l'esquerra
+  var lat = document.querySelector('.dia-lat'), tira = lat && lat.querySelector('.lat-tira'), barra = lat && lat.querySelector('.lat-barra i');
+  var calmLat = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mesuraLat() { if (lat && !calmLat) lat.style.height = (tira.scrollWidth - window.innerWidth + window.innerHeight * 1.15) + 'px'; }
+  function mouLat() {
+    if (!lat || calmLat) return;
+    var r = lat.getBoundingClientRect(), vh = window.innerHeight;
+    var p = clamp(-r.top / Math.max(1, r.height - vh));
+    var dist = Math.max(0, tira.scrollWidth - window.innerWidth);
+    tira.style.transform = 'translate3d(' + (-p * dist).toFixed(1) + 'px,0,0)';
+    if (barra) barra.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+  }
+  mesuraLat(); window.addEventListener('resize', mesuraLat); window.addEventListener('load', mesuraLat);
+  var frame0 = frame; frame = function () { frame0(); mouLat(); };
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll', req, { passive: true });
   window.addEventListener('resize', req);
