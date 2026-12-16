@@ -225,10 +225,39 @@
         var sv = t.querySelector('input[name=serveis]').value, marcs = t.querySelector('.marcs');
         var ops = cat.filter(function (o) { return o.servei === sv; });
         if (!marcs || !ops.length) return;
-        marcs.innerHTML = ops.map(function (o) {
-          var inc = o.pack && o.inclou && o.inclou.length ? '<small class="pk-inc">' + (es ? 'Incluye: ' : 'Inclou: ') + esc(o.inclou.join(' · ')) + '</small>' : '';
-          return '<label' + (o.pack ? ' class="pk"' : '') + '><input type="checkbox" name="op-' + sv + '" value="' + esc(o.clau) + '"><span>' + (o.pack ? 'Pack · ' : '') + esc(o.nom.replace(/^pack\s+/i, '')) + inc + '</span></label>';
-        }).join('');
+        var pks = ops.filter(function (o) { return o.pack; }), exs = ops.filter(function (o) { return !o.pack; });
+        // el pack destacat: el que diu «prèmium/premium/complet», si no, l'últim
+        var dest = pks.filter(function (x) { return /pr[eè]mium|complet/i.test(x.nom); }).pop() || (pks.length > 1 ? pks[pks.length - 1] : null);
+        var net = function (n) { return n.replace(/^pack\s+/i, ''); };
+        var h = '';
+        if (pks.length) h += '<div class="pk-tit">' + (es ? 'Elegid un pack' : 'Trieu un pack') + '</div><div class="pk-tabs">' + pks.map(function (x) {
+          return '<label class="pk-card' + (x === dest ? ' dest' : '') + '"><input type="checkbox" name="op-' + sv + '" value="' + esc(x.clau) + '" data-pack="1">' +
+            (x === dest ? '<em class="pk-tag">' + (es ? 'El más completo' : 'El més complet') + '</em>' : '') +
+            '<small>Pack</small><b>' + esc(net(x.nom)) + '</b>' +
+            (x.inclou && x.inclou.length ? '<ul>' + x.inclou.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') + '</label>';
+        }).join('') + '</div>';
+        if (exs.length) h += '<div class="pk-tit">' + (pks.length ? (es ? 'Extras para añadir' : 'Extres per afegir') : (es ? '¿Qué os interesa?' : 'Què us interessa?')) + '</div><div class="ex-llista">' + exs.map(function (o) {
+          return '<label class="ex"><input type="checkbox" name="op-' + sv + '" value="' + esc(o.clau) + '" data-nom="' + esc(o.nom) + '"><span>' + esc(o.nom) + '</span><small class="ex-avis" hidden></small></label>';
+        }).join('') + '</div>';
+        marcs.innerHTML = h;
+        var revisa = function (ev) {
+          var el = ev && ev.target;
+          // un sol pack per servei
+          if (el && el.dataset.pack && el.checked) marcs.querySelectorAll('input[data-pack]').forEach(function (i) { if (i !== el) i.checked = false; });
+          var triat = pks.filter(function (x) { var i = marcs.querySelector('input[value="' + x.clau + '"]'); return i && i.checked; })[0];
+          marcs.querySelectorAll('label.ex').forEach(function (l) {
+            var i = l.querySelector('input'), av = l.querySelector('.ex-avis');
+            var dins = triat && triat.inclou && triat.inclou.indexOf(i.dataset.nom) >= 0;
+            l.classList.toggle('inclos', !!dins);
+            if (dins) {
+              i.checked = false;
+              av.textContent = (es ? 'Ya incluido en el Pack ' : 'Ja inclòs al Pack ') + net(triat.nom) + (es ? ' seleccionado' : ' seleccionat');
+              av.hidden = false;
+              if (el === i) { l.classList.remove('avisa'); void l.offsetWidth; l.classList.add('avisa'); }
+            } else av.hidden = true;
+          });
+        };
+        marcs.addEventListener('change', revisa);
       });
     }).catch(function () {});
   })();

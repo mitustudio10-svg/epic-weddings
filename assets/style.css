@@ -441,5 +441,35 @@ form select option{color:var(--ink)}
 }
 
 /* packs al formulari */
-.marcs label.pk span{border-color:var(--gold,#b08d57);font-weight:500}
-.marcs label.pk .pk-inc{display:block;font-size:.72em;opacity:.75;margin-top:2px;font-weight:300;letter-spacing:0;text-transform:none}
+
+
+/* packs com a pestanyes i extres en llista */
+.marcs:has(.pk-tabs),.marcs:has(.ex-llista){flex-direction:column;flex-wrap:nowrap;gap:0}
+.marcs .pk-tit{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:.4rem 0 .6rem}
+.marcs .pk-tit~.pk-tit{margin-top:1.4rem}
+.pk-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem}
+.marcs .pk-card{display:block;position:relative;border:1px solid var(--line);background:var(--white);padding:1rem 1.1rem 1.05rem;transition:.2s;color:var(--ink)}
+.pk-card small{display:block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.pk-card b{display:block;font-family:var(--serif);font-weight:500;font-size:1.8rem;line-height:1.1;margin:.1rem 0 .55rem}
+.pk-card ul{margin:0;padding:0;list-style:none;font-size:.95rem;line-height:1.45;color:var(--ink)}
+.pk-card li{padding:.4rem 0 .4rem 1rem;position:relative;border-top:1px solid var(--sand)}
+.pk-card li::before{content:"";position:absolute;left:0;top:1rem;width:.45rem;height:1px;background:var(--gold)}
+.pk-card.dest{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.pk-card.dest small{color:var(--gold-soft)}
+.pk-card.dest ul{color:var(--ivory)}
+.pk-card.dest li{border-top-color:rgba(255,255,255,.12)}
+.pk-tag{position:absolute;top:-.65rem;right:2.6rem;background:var(--gold);color:var(--white);font-style:normal;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;padding:.2rem .55rem}
+.pk-card::after{content:"";position:absolute;top:.85rem;right:.85rem;width:16px;height:16px;border:1px solid currentColor;opacity:.5}
+.pk-card:has(input:checked){box-shadow:0 0 0 2px var(--gold)}
+.pk-card:has(input:checked)::after{opacity:1;background:var(--gold);border-color:var(--gold);content:"✓";color:#fff;font-size:11px;line-height:15px;text-align:center}
+.ex-llista{border-top:1px solid var(--line)}
+.marcs .ex{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .7rem;padding:.7rem .1rem;border-bottom:1px solid var(--line);font-size:1rem;color:var(--ink)}
+.marcs .ex span{display:flex;align-items:center;gap:.7rem;border:0;padding:0;border-radius:0;font-size:inherit}
+.marcs .ex span::before{content:"";flex:none;width:15px;height:15px;border:1px solid var(--ink);transition:.15s}
+.marcs .ex input:checked+span{background:none;color:var(--ink)}
+.marcs .ex input:checked+span::before{background:var(--ink);box-shadow:inset 0 0 0 2px var(--ivory)}
+.ex.inclos span{color:var(--muted)}
+.ex.inclos span::before{border-color:var(--gold);background:var(--gold-soft)}
+.ex-avis{flex-basis:100%;padding-left:1.65rem;font-size:.88rem;color:var(--gold);font-weight:500;letter-spacing:.02em}
+.ex.avisa .ex-avis{animation:avisa .9s}
+@keyframes avisa{0%,40%{color:var(--ink);font-weight:500}100%{color:var(--gold)}}
