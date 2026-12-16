@@ -492,3 +492,24 @@ form select option{color:var(--ink)}
 .pk-card:has(input:checked){box-shadow:0 0 0 1px var(--gold),0 16px 34px -20px rgba(26,24,22,.45);outline-color:var(--gold)}
 .pk-card:has(input:checked)::after{border-radius:50%;line-height:17px;font-size:10px}
 .marcs .pk-tit{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.02em;font-size:1.25rem;color:var(--gold)}
+
+/* formulari de contacte: per passos, en una targeta */
+.contact{align-items:start}
+.contact .info{position:sticky;top:110px}
+.contacte-passos{list-style:none;margin:2rem 0 0;padding:0;border-top:1px solid var(--line)}
+.contacte-passos li{display:flex;align-items:baseline;gap:1.2rem;padding:.95rem 0;border-bottom:1px solid var(--line);color:#544C45;font-size:.95rem}
+.contacte-passos i{font-family:var(--serif);font-size:1.45rem;color:var(--gold);min-width:6.2rem}
+#form-casament{background:#FBF9F6;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-9px;padding:clamp(1.6rem,4vw,3rem)}
+#form-casament fieldset.pas{border:0;margin:0 0 2.2rem;padding:0;min-width:0}
+#form-casament fieldset.pas+fieldset.pas{border-top:1px solid var(--line);padding-top:1.8rem}
+#form-casament legend{display:flex;align-items:baseline;gap:.8rem;font-family:var(--serif);font-size:1.75rem;font-weight:400;color:var(--ink);margin-bottom:.2rem;padding:0}
+#form-casament legend i{font-style:italic;font-size:1.05rem;color:var(--gold);letter-spacing:.05em}
+#form-casament label:not(.tria-cap):not(.consent):not(.pk-card):not(.ex){font-size:.7rem;font-weight:500;letter-spacing:.18em;color:var(--muted);margin:1.4rem 0 .35rem}
+#form-casament input:not([type=checkbox]),#form-casament select,#form-casament textarea{font-size:1.05rem;padding:.55rem 0}
+#form-casament textarea{min-height:5.5rem;resize:vertical}
+#form-casament .form-ajuda{margin:.6rem 0 1.2rem}
+#form-casament .btn{width:100%;margin-top:1.4rem}
+@media (max-width:900px){.contact .info{position:static}#form-casament{outline-offset:-6px}}
+#form-casament legend{float:left;width:100%;margin-bottom:.4rem}
+#form-casament legend+*{clear:both}
+#form-casament fieldset.pas>.row:first-of-type label,#form-casament legend+.row label{margin-top:.9rem}
