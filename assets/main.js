@@ -139,12 +139,17 @@
   frame();
 
 
+  // ---------- Dies amb serveis ja reservats (del CRM): el calendari els marca i el formulari no els deixa triar ----------
+  var OCUP = {}, SERVEIS4 = ['filmmaker', 'fotografia', 'festa-360', 'papereria'];
+  var ocupCarregat = document.getElementById('form-casament') ? fetch((/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8797' : 'https://epic-crm.mitustudio10.workers.dev') + '/api/public/ocupats')
+    .then(function (r) { return r.ok ? r.json() : {}; }).then(function (o) { OCUP = o || {}; }).catch(function () {}) : null;
+
   // ---------- Selector de data propi (el del navegador és lleig i diferent a cada mòbil) ----------
   var campData = document.querySelector('#form-casament input[type="date"]');
   if (campData) (function () {
     var es = document.documentElement.lang === 'es', loc = es ? 'es-ES' : 'ca-ES';
-    var TX = es ? { tria: 'Elegid el día', treu: 'Borrar', tanca: 'Cerrar', ant: 'Mes anterior', seg: 'Mes siguiente', dies: ['L', 'M', 'X', 'J', 'V', 'S', 'D'] }
-                : { tria: 'Trieu el dia', treu: 'Esborrar', tanca: 'Tancar', ant: 'Mes anterior', seg: 'Mes següent', dies: ['Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds', 'Dg'] };
+    var TX = es ? { tria: 'Elegid el día', treu: 'Borrar', tanca: 'Cerrar', ant: 'Mes anterior', seg: 'Mes siguiente', dies: ['L', 'M', 'X', 'J', 'V', 'S', 'D'], ple: 'Día completo', mig: 'Algunos servicios ya están reservados', llegenda: 'Algún servicio ya reservado' }
+                : { tria: 'Trieu el dia', treu: 'Esborrar', tanca: 'Tancar', ant: 'Mes anterior', seg: 'Mes següent', dies: ['Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds', 'Dg'], ple: 'Dia complet', mig: 'Alguns serveis ja estan reservats', llegenda: 'Algun servei ja reservat' };
     var amagat = document.createElement('input'); amagat.type = 'hidden'; amagat.name = campData.name;
     var caixa = document.createElement('div'); caixa.className = 'dia-camp';
     caixa.innerHTML = '<button type="button" class="dia-boto buit" id="' + campData.id + '" aria-haspopup="dialog" aria-expanded="false"><span>' + TX.tria + '</span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><div class="calendari" role="dialog"></div>';
@@ -160,10 +165,14 @@
       for (var i = 0; i < primer; i++) h += '<span></span>';
       for (var d = 1; d <= dies; d++) {
         var dt = new Date(vist.getFullYear(), vist.getMonth(), d), k = iso(dt);
-        h += '<button type="button" data-d="' + k + '" class="' + (dt.getDay() === 0 || dt.getDay() === 6 ? 'cap-de-setmana ' : '') + (triat === k ? 'triat' : '') + '"' + (dt < avui ? ' disabled' : '') + '>' + d + '</button>';
+        var oc = OCUP[k] || [], ple = SERVEIS4.every(function (x) { return oc.indexOf(x) >= 0; });
+        h += '<button type="button" data-d="' + k + '" class="' + (dt.getDay() === 0 || dt.getDay() === 6 ? 'cap-de-setmana ' : '') + (triat === k ? 'triat ' : '') + (ple ? 'ple' : oc.length ? 'mig' : '') + '"' +
+          (dt < avui || ple ? ' disabled' : '') + (ple ? ' title="' + TX.ple + '"' : oc.length ? ' title="' + TX.mig + '"' : '') + '>' + d + '</button>';
       }
-      cal.innerHTML = h + '</div><div class="cal-peu"><button type="button" data-treu>' + TX.treu + '</button><button type="button" data-tanca>' + TX.tanca + '</button></div>';
+      cal.innerHTML = h + '</div>' + (/ (mig|ple)"/.test(h) ? '<div class="cal-llegenda"><i></i>' + TX.llegenda + '</div>' : '') + '<div class="cal-peu"><button type="button" data-treu>' + TX.treu + '</button><button type="button" data-tanca>' + TX.tanca + '</button></div>';
     };
+    if (ocupCarregat) ocupCarregat.then(function () { if (caixa.classList.contains('obert')) pinta(); avisaDia(); });
+    var avisaDia = function () { document.dispatchEvent(new CustomEvent('epic-dia', { detail: triat })); };
     var obre = function (o) { caixa.classList.toggle('obert', o); boto.setAttribute('aria-expanded', o); if (o) { pinta(); var r = cal.getBoundingClientRect(); if (r.bottom > innerHeight) scrollBy({ top: r.bottom - innerHeight + 16, behavior: 'smooth' }); } };
     boto.addEventListener('click', function () { obre(!caixa.classList.contains('obert')); });
     cal.addEventListener('click', function (e) {
@@ -175,9 +184,41 @@
       boto.classList.toggle('buit', !triat);
       boto.querySelector('span').textContent = triat ? new Date(triat + 'T12:00:00').toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : TX.tria;
       obre(false);
+      avisaDia();
     });
     document.addEventListener('click', function (e) { if (e.target.isConnected && !caixa.contains(e.target)) obre(false); });   // (si el botó ja s'ha redibuixat, no és un clic de fora)
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') obre(false); });
+  })();
+
+  // ---------- Quan es tria un dia: els serveis ja reservats es bloquegen i es diu què queda lliure ----------
+  (function () {
+    var tries = document.querySelectorAll('#form-casament .tria');
+    if (!tries.length) return;
+    var es = document.documentElement.lang === 'es', loc = es ? 'es-ES' : 'ca-ES';
+    var NOM = es ? { filmmaker: 'el vídeo', fotografia: 'la fotografía', 'festa-360': 'la fiesta 360', papereria: 'la papelería' }
+                 : { filmmaker: 'el vídeo', fotografia: 'la fotografia', 'festa-360': 'la festa 360', papereria: 'la papereria' };
+    var llista = function (a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + (es ? ' y ' : ' i ') + a[a.length - 1]; };
+    var avis = document.createElement('p'); avis.className = 'dia-avis'; avis.hidden = true; avis.setAttribute('role', 'status');
+    var camp = document.querySelector('#form-casament .dia-camp:not(.hora-camp)');
+    if (camp) camp.closest('.row').after(avis);
+    var avis2 = avis.cloneNode(); document.querySelector('#form-casament .tries').before(avis2);
+    document.addEventListener('epic-dia', function (ev) {
+      var dia = ev.detail, oc = (dia && OCUP[dia]) || [];
+      tries.forEach(function (t) {
+        var i = t.querySelector('input[name=serveis]'), sv = i.value, ocupat = oc.indexOf(sv) >= 0;
+        if (ocupat && i.checked) { i.checked = false; i.dispatchEvent(new Event('change', { bubbles: true })); }
+        i.disabled = ocupat; t.classList.toggle('ocupat', ocupat);
+        var et = t.querySelector('.tria-ocupat');
+        if (ocupat && !et) { et = document.createElement('em'); et.className = 'tria-ocupat'; et.textContent = es ? 'Ya reservado ese día' : 'Ja reservat aquell dia'; t.querySelector('.tria-cap span').appendChild(et); }
+        if (!ocupat && et) et.remove();
+      });
+      if (!oc.length) { avis.hidden = avis2.hidden = true; return; }
+      var lliures = SERVEIS4.filter(function (x) { return oc.indexOf(x) < 0; }).map(function (x) { return NOM[x]; });
+      var quan = new Date(dia + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long' });
+      var t = (es ? 'El ' + quan + ' ya tenemos reservado ' : 'El ' + quan + ' ja tenim reservat ') + llista(oc.map(function (x) { return NOM[x]; })) + '. ' +
+        (es ? 'Aún tenemos disponible ' : 'Encara tenim disponible ') + llista(lliures) + '.';
+      avis.textContent = avis2.textContent = t; avis.hidden = avis2.hidden = false;
+    });
   })();
 
   // ---------- Selector d'hora propi, amb el mateix estil que el de la data ----------
@@ -242,7 +283,7 @@
       var serveis = fd.getAll('serveis');
       var d = { web: fd.get('web'), nom1: fd.get('nom1'), nom2: fd.get('nom2'), correu: fd.get('correu'), telefon: fd.get('telefon'),
         data: fd.get('data'), hora: fd.get('hora'), data_text: fd.get('data_text'), lloc: fd.get('lloc'), poblacio: fd.get('poblacio'),
-        convidats: fd.get('convidats'), missatge: fd.get('missatge'), serveis: serveis, opcions: {} };
+        convidats: fd.get('convidats'), missatge: fd.get('missatge'), serveis: serveis, opcions: {}, es: es };
       serveis.forEach(function (s) { d.opcions[s] = fd.getAll('op-' + s); });
       estat.className = 'form-note';
       if (!d.nom1 || !/@/.test(d.correu || '') || String(d.telefon || '').replace(/\D/g, '').length < 9 || !serveis.length) { estat.textContent = T.falta; estat.className = 'form-note ko'; return; }

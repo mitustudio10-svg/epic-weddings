@@ -391,6 +391,12 @@ body{overflow-x:clip}
 .cal-graella button.cap-de-setmana{font-weight:400}
 .cal-graella button.triat{background:var(--ink);color:var(--ivory)}
 .cal-graella button:disabled{color:var(--line);cursor:default;background:none}
+.cal-graella button{position:relative}
+.cal-graella button.mig::after{content:"";position:absolute;left:50%;bottom:12%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--muted)}
+.cal-graella button.ple{text-decoration:line-through}
+.cal-graella button.triat.mig::after{background:var(--ivory)}
+.cal-llegenda{display:flex;align-items:center;gap:.5rem;font-size:.72rem;color:var(--muted);margin-top:.6rem}
+.cal-llegenda i{width:4px;height:4px;border-radius:50%;background:var(--muted)}
 .cal-peu{display:flex;justify-content:space-between;margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--sand)}
 .cal-peu button{border:0;background:none;font-family:var(--sans);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);cursor:pointer;padding:.3rem 0}
 
@@ -573,3 +579,10 @@ form select option{color:var(--ink)}
 .lat-pin{padding-top:64px;gap:4vh}
 .lat-card{width:min(24vw,36vh)}
 @media (max-width:760px){.lat-card{width:66vw}}
+
+/* dies amb serveis ja reservats */
+.dia-avis{grid-column:1/-1;margin:.7rem 0 0;padding:.75rem .9rem;border-left:2px solid var(--ink);background:var(--ivory);font-size:.88rem;line-height:1.5;color:var(--ink)}
+.tries+.dia-avis,.dia-avis+.tries{margin-top:.8rem}
+.tria.ocupat .tria-cap{cursor:not-allowed;opacity:.45}
+.tria.ocupat .tria-cap::before{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--line) 3px 4px)}
+.tria-ocupat{font-style:normal;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line);padding:.15rem .5rem}
