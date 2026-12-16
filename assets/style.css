@@ -526,3 +526,20 @@ form select option{color:var(--ink)}
 .enviar .consent{margin-top:0!important}
 @media (max-width:900px){.contact .info,.fitxa,.desitjos{grid-column:1;grid-row:auto}.tancar{grid-template-columns:1fr}}
 @media (min-width:901px){.desitjos .ex-llista{display:grid;grid-template-columns:1fr 1fr;column-gap:3rem;border-top:0}.desitjos .ex-llista .ex:nth-child(-n+2){border-top:1px solid var(--line)}}
+
+/* selector d'hora, com el de la data */
+.hora-camp .calendari{left:auto;right:0;width:min(330px,88vw)}
+.hora-camp .cal-cap{justify-content:center}
+.hores-graella{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.hores-graella button{border:0;background:none;padding:.55rem 0;font-family:var(--sans);font-size:.92rem;font-weight:300;color:var(--ink);cursor:pointer;border-radius:999px}
+.hores-graella button{font-weight:400}
+.hores-graella button:hover{background:var(--ivory)}
+.hores-graella button.triat{background:var(--ink);color:var(--ivory)}
+
+/* una sola veu: serif només per als títols, la resta Jost */
+.marcs .pk-tit,#form-casament legend i,.pk-card small,.contacte-passos i{font-family:var(--sans);font-style:normal;text-transform:uppercase;letter-spacing:.2em;font-size:.7rem;font-weight:500;color:var(--gold)}
+#form-casament legend i{font-size:.72rem}
+.pk-card.dest small{color:var(--gold-soft)}
+.contacte-passos i{min-width:6.5rem}
+#form-casament legend{font-size:1.6rem}
+.marcs .ex,.ex-avis,#form-casament .form-ajuda,.pk-card ul{font-family:var(--sans)}

@@ -166,6 +166,37 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') obre(false); });
   })();
 
+  // ---------- Selector d'hora propi, amb el mateix estil que el de la data ----------
+  var campHora = document.querySelector('#form-casament select[name="hora"]');
+  if (campHora) (function () {
+    var es = document.documentElement.lang === 'es';
+    var TX = es ? { tria: 'Aún no lo sabemos', tit: 'Hora de la ceremonia', treu: 'Aún no lo sabemos', tanca: 'Cerrar' }
+                : { tria: 'Encara no ho sabem', tit: 'Hora de la cerimònia', treu: 'Encara no ho sabem', tanca: 'Tancar' };
+    var hores = [].slice.call(campHora.options).map(function (o) { return o.value; }).filter(Boolean);
+    var amagat = document.createElement('input'); amagat.type = 'hidden'; amagat.name = 'hora';
+    var caixa = document.createElement('div'); caixa.className = 'dia-camp hora-camp';
+    caixa.innerHTML = '<button type="button" class="dia-boto buit" id="' + campHora.id + '" aria-haspopup="dialog" aria-expanded="false"><span>' + TX.tria + '</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></button><div class="calendari" role="dialog"></div>';
+    campHora.replaceWith(caixa); caixa.appendChild(amagat);
+    var boto = caixa.querySelector('.dia-boto'), cal = caixa.querySelector('.calendari'), triat = '';
+    var pinta = function () {
+      cal.innerHTML = '<div class="cal-cap"><b>' + TX.tit + '</b></div><div class="hores-graella">' + hores.map(function (h) {
+        return '<button type="button" data-h="' + h + '" class="' + (h === triat ? 'triat' : '') + (h.slice(3) === '00' ? ' en-punt' : '') + '">' + h + '</button>'; }).join('') +
+        '</div><div class="cal-peu"><button type="button" data-treu>' + TX.treu + '</button><button type="button" data-tanca>' + TX.tanca + '</button></div>';
+    };
+    var obre = function (o) { caixa.classList.toggle('obert', o); boto.setAttribute('aria-expanded', o); if (o) { pinta(); var r = cal.getBoundingClientRect(); if (r.bottom > innerHeight) scrollBy({ top: r.bottom - innerHeight + 16, behavior: 'smooth' }); } };
+    boto.addEventListener('click', function () { obre(!caixa.classList.contains('obert')); });
+    cal.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-tanca')) return obre(false);
+      triat = b.hasAttribute('data-treu') ? '' : (b.dataset.h || triat);
+      amagat.value = triat; boto.classList.toggle('buit', !triat);
+      boto.querySelector('span').textContent = triat ? (es ? 'A las ' : 'A les ') + triat : TX.tria;
+      obre(false);
+    });
+    document.addEventListener('click', function (e) { if (!caixa.contains(e.target)) obre(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') obre(false); });
+  })();
+
   // ---------- Formulari de casament: va directe al CRM ----------
   var form = document.getElementById('form-casament');
   if (form) {
