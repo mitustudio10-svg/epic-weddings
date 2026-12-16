@@ -197,6 +197,22 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') obre(false); });
   })();
 
+  // ---------- Enllaç del CRM: #contacte/<dades> omple el nom i el correu i baixa al formulari ----------
+  // (les dades van després del #, que no s'envia mai al servidor)
+  (function () {
+    var m = location.hash.match(/^#contacte\/(.+)$/);
+    if (!m) return;
+    try {
+      var d = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')))));
+      var nom = document.getElementById('nom1'), correu = document.getElementById('email');
+      if (nom && d.n && !nom.value) nom.value = d.n;
+      if (correu && d.c && !correu.value) correu.value = d.c;
+    } catch (_) {}
+    history.replaceState(null, '', location.pathname + location.search + '#contacte');
+    var sec = document.getElementById('contacte');
+    if (sec) setTimeout(function () { sec.scrollIntoView(); }, 60);
+  })();
+
   // ---------- Formulari de casament: va directe al CRM ----------
   var form = document.getElementById('form-casament');
   if (form) {
