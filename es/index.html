@@ -23,7 +23,7 @@ if (/[?&]web=1/.test(location.search)) sessionStorage.setItem('epic_web', '1'); 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=202612160141">
+<link rel="stylesheet" href="../assets/style.css?v=202612160143">
 <link rel="alternate" hreflang="ca" href="https://mitustudio10-svg.github.io/epic-weddings/">
 <link rel="alternate" hreflang="es" href="https://mitustudio10-svg.github.io/epic-weddings/es/">
 </head>
@@ -178,7 +178,8 @@ if (/[?&]web=1/.test(location.search)) sessionStorage.setItem('epic_web', '1'); 
       <ul class="contacte-passos"><li><i>48 h</i>Os respondemos en menos de dos días</li><li><i>1 llamada</i>Hablamos con calma de lo que queréis</li><li><i>1 propuesta</i>Un solo presupuesto, a vuestra medida</li></ul>
       <p>También podéis escribirnos directamente a <a href="mailto:epicweddings.team@gmail.com">epicweddings.team@gmail.com</a>.</p>
     </div>
-    <form class="reveal" id="form-casament" novalidate>
+    <form id="form-casament" novalidate>
+      <div class="fitxa">
       <input type="text" name="web" class="parany" tabindex="-1" autocomplete="off" aria-hidden="true">
       <fieldset class="pas"><legend><i>01</i>Vosotros</legend>
       <div class="row">
@@ -204,6 +205,8 @@ if (/[?&]web=1/.test(location.search)) sessionStorage.setItem('epic_web', '1'); 
         <div><label for="poblacio">Población</label><input id="poblacio" name="poblacio"></div>
       </div>
       </fieldset>
+      </div>
+      <div class="desitjos">
       <fieldset class="pas"><legend><i>03</i>Qué os gustaría</legend>
       <p class="form-ajuda">Elegid los servicios y, si queréis, lo que os apetece de cada uno. Es orientativo: no os compromete a nada y podréis cambiarlo cuando hablemos.</p>
       <div class="tries">
@@ -225,12 +228,15 @@ if (/[?&]web=1/.test(location.search)) sessionStorage.setItem('epic_web', '1'); 
         </div>
       </div>
       </fieldset>
-      <fieldset class="pas"><legend><i>04</i>Algo más</legend>
+      <div class="tancar">
+      <div><fieldset class="pas"><legend><i>04</i>Algo más</legend>
       <label for="msg">Contadnos un poco más (opcional)</label><textarea id="msg" name="missatge" rows="3"></textarea>
-      </fieldset>
-      <label class="consent"><input type="checkbox" name="accepto" required><span>Acepto que EPIC Weddings use estos datos solo para responder a esta solicitud.</span></label>
+      </fieldset></div>
+      <div class="enviar"><label class="consent"><input type="checkbox" name="accepto" required><span>Acepto que EPIC Weddings use estos datos solo para responder a esta solicitud.</span></label>
       <button class="btn gold" type="submit">Enviar</button>
-      <p class="form-note" id="form-estat">Enviarlo no os compromete a nada. Os responderemos en menos de 48 horas.</p>
+      <p class="form-note" id="form-estat">Enviarlo no os compromete a nada. Os responderemos en menos de 48 horas.</p></div>
+      </div>
+      </div>
     </form>
   </div>
 </section>

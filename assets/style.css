@@ -495,11 +495,11 @@ form select option{color:var(--ink)}
 
 /* formulari de contacte: per passos, en una targeta */
 .contact{align-items:start}
-.contact .info{position:sticky;top:110px}
+
 .contacte-passos{list-style:none;margin:2rem 0 0;padding:0;border-top:1px solid var(--line)}
 .contacte-passos li{display:flex;align-items:baseline;gap:1.2rem;padding:.95rem 0;border-bottom:1px solid var(--line);color:#544C45;font-size:.95rem}
 .contacte-passos i{font-family:var(--serif);font-size:1.45rem;color:var(--gold);min-width:6.2rem}
-#form-casament{background:#FBF9F6;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-9px;padding:clamp(1.6rem,4vw,3rem)}
+.fitxa,.desitjos{background:#FBF9F6;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-9px;padding:clamp(1.6rem,4vw,3rem)}
 #form-casament fieldset.pas{border:0;margin:0 0 2.2rem;padding:0;min-width:0}
 #form-casament fieldset.pas+fieldset.pas{border-top:1px solid var(--line);padding-top:1.8rem}
 #form-casament legend{display:flex;align-items:baseline;gap:.8rem;font-family:var(--serif);font-size:1.75rem;font-weight:400;color:var(--ink);margin-bottom:.2rem;padding:0}
@@ -514,3 +514,15 @@ form select option{color:var(--ink)}
 #form-casament legend+*{clear:both}
 #form-casament fieldset.pas>.row:first-of-type label,#form-casament legend+.row label{margin-top:.9rem}
 .pk-card b.llarg{font-size:1.15rem;letter-spacing:.06em;line-height:1.3}
+
+/* contacte: la fitxa al costat del text i «què us agradaria» a tota l'amplada */
+#form-casament{display:contents}
+.contact .info{grid-column:1;grid-row:1}
+.fitxa{grid-column:2;grid-row:1}
+.desitjos{grid-column:1/-1;grid-row:2;padding:clamp(1.6rem,4vw,3.4rem) clamp(1.6rem,5vw,4rem)}
+.desitjos .form-ajuda{max-width:60ch}
+.tancar{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:end;border-top:1px solid var(--line);padding-top:1.8rem}
+.tancar fieldset.pas{margin:0!important;border:0!important;padding:0!important}
+.enviar .consent{margin-top:0!important}
+@media (max-width:900px){.contact .info,.fitxa,.desitjos{grid-column:1;grid-row:auto}.tancar{grid-template-columns:1fr}}
+@media (min-width:901px){.desitjos .ex-llista{display:grid;grid-template-columns:1fr 1fr;column-gap:3rem;border-top:0}.desitjos .ex-llista .ex:nth-child(-n+2){border-top:1px solid var(--line)}}
