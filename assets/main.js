@@ -176,7 +176,7 @@
       boto.querySelector('span').textContent = triat ? new Date(triat + 'T12:00:00').toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : TX.tria;
       obre(false);
     });
-    document.addEventListener('click', function (e) { if (!caixa.contains(e.target)) obre(false); });
+    document.addEventListener('click', function (e) { if (e.target.isConnected && !caixa.contains(e.target)) obre(false); });   // (si el botó ja s'ha redibuixat, no és un clic de fora)
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') obre(false); });
   })();
 
@@ -207,7 +207,7 @@
       boto.querySelector('span').textContent = triat ? (es ? 'A las ' : 'A les ') + triat : TX.tria;
       obre(false);
     });
-    document.addEventListener('click', function (e) { if (!caixa.contains(e.target)) obre(false); });
+    document.addEventListener('click', function (e) { if (e.target.isConnected && !caixa.contains(e.target)) obre(false); });   // (si el botó ja s'ha redibuixat, no és un clic de fora)
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') obre(false); });
   })();
 
