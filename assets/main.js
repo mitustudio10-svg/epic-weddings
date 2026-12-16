@@ -233,7 +233,7 @@
         if (pks.length) h += '<div class="pk-tit">' + (es ? 'Elegid un pack' : 'Trieu un pack') + '</div><div class="pk-tabs">' + pks.map(function (x) {
           return '<label class="pk-card' + (x === dest ? ' dest' : '') + '"><input type="checkbox" name="op-' + sv + '" value="' + esc(x.clau) + '" data-pack="1">' +
             (x === dest ? '<em class="pk-tag">' + (es ? 'El más completo' : 'El més complet') + '</em>' : '') +
-            '<small>Pack</small><b>' + esc(net(x.nom)) + '</b>' +
+            '<small>Pack</small><b' + (net(x.nom).length > 14 ? ' class="llarg"' : '') + '>' + esc(net(x.nom)) + '</b>' +
             (x.inclou && x.inclou.length ? '<ul>' + x.inclou.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') + '</label>';
         }).join('') + '</div>';
         if (exs.length) h += '<div class="pk-tit">' + (pks.length ? (es ? 'Extras para añadir' : 'Extres per afegir') : (es ? '¿Qué os interesa?' : 'Què us interessa?')) + '</div><div class="ex-llista">' + exs.map(function (o) {

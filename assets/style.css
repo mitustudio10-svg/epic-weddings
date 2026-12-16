@@ -513,3 +513,4 @@ form select option{color:var(--ink)}
 #form-casament legend{float:left;width:100%;margin-bottom:.4rem}
 #form-casament legend+*{clear:both}
 #form-casament fieldset.pas>.row:first-of-type label,#form-casament legend+.row label{margin-top:.9rem}
+.pk-card b.llarg{font-size:1.15rem;letter-spacing:.06em;line-height:1.3}
