@@ -592,6 +592,7 @@ form select option{color:var(--ink)}
 .marca-logo{display:block;height:64px;width:auto;max-width:100%}
 .marca-izako{height:22px}
 .marca-sonia{height:86px}
+.marca-nooma{height:58px}
 .marca-imevents{height:84px}
 .marca .ig{display:inline-flex;align-items:center;gap:.55rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:.55rem .9rem;transition:.2s}
 .marca .ig:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
