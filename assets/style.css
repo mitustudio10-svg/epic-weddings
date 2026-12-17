@@ -586,3 +586,14 @@ form select option{color:var(--ink)}
 .tria.ocupat .tria-cap{cursor:not-allowed;opacity:.45}
 .tria.ocupat .tria-cap::before{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--line) 3px 4px)}
 .tria-ocupat{font-style:normal;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line);padding:.15rem .5rem}
+
+/* logo i Instagram de cada equip, a la seva pàgina */
+.marca{display:flex;align-items:center;flex-wrap:wrap;gap:1.2rem 1.8rem;margin-top:2rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.marca-logo{display:block;height:64px;width:auto;max-width:100%}
+.marca-izako{height:22px}
+.marca-sonia{height:86px}
+.marca-imevents{height:84px}
+.marca .ig{display:inline-flex;align-items:center;gap:.55rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:.55rem .9rem;transition:.2s}
+.marca .ig:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.marca .ig svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.marca .ig svg .pt{fill:currentColor;stroke:none}
