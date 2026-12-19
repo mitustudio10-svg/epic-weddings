@@ -424,7 +424,7 @@ form select:has(option[value=""]:checked),form select.buit{color:#8C8178}
 form select option{color:var(--ink)}
 
 .gallery{grid-auto-flow:dense}
-.gallery .ph img{width:100%;height:100%;object-fit:cover}
+.gallery .ph img,.gallery .ph video{width:100%;height:100%;object-fit:cover;display:block}
 
 /* capçalera: EPIC Weddings escrit, amb la lletra del menú */
 .site-header .logo{flex-direction:row}
