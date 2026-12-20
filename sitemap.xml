@@ -1,43 +1,143 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://teamepicweddings.com/</loc><lastmod>2026-12-20</lastmod>
+  <url>
+    <loc>https://teamepicweddings.com/</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/"/>
   </url>
-  <url><loc>https://teamepicweddings.com/es/</loc><lastmod>2026-12-20</lastmod>
+  <url>
+    <loc>https://teamepicweddings.com/es/</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/"/>
   </url>
-  <url><loc>https://teamepicweddings.com/filmmaker.html</loc><lastmod>2026-12-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/filmmaker.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/filmmaker.html"/>
+  <url>
+    <loc>https://teamepicweddings.com/videograf-casament/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/videograf-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/videografo-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/videograf-casament/"/>
   </url>
-  <url><loc>https://teamepicweddings.com/es/filmmaker.html</loc><lastmod>2026-12-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/filmmaker.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/filmmaker.html"/>
+  <url>
+    <loc>https://teamepicweddings.com/es/videografo-boda/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/videograf-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/videografo-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/videograf-casament/"/>
   </url>
-  <url><loc>https://teamepicweddings.com/fotografia.html</loc><lastmod>2026-12-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/fotografia.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/fotografia.html"/>
+  <url>
+    <loc>https://teamepicweddings.com/fotograf-casament/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/fotograf-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/fotografo-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/fotograf-casament/"/>
   </url>
-  <url><loc>https://teamepicweddings.com/es/fotografia.html</loc><lastmod>2026-12-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/fotografia.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/fotografia.html"/>
+  <url>
+    <loc>https://teamepicweddings.com/es/fotografo-boda/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/fotograf-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/fotografo-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/fotograf-casament/"/>
   </url>
-  <url><loc>https://teamepicweddings.com/festa-360.html</loc><lastmod>2026-12-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/festa-360.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/festa-360.html"/>
+  <url>
+    <loc>https://teamepicweddings.com/fotomaton-360-casament/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/fotomaton-360-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/fotomaton-360-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/fotomaton-360-casament/"/>
   </url>
-  <url><loc>https://teamepicweddings.com/es/festa-360.html</loc><lastmod>2026-12-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/festa-360.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/festa-360.html"/>
+  <url>
+    <loc>https://teamepicweddings.com/es/fotomaton-360-boda/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/fotomaton-360-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/fotomaton-360-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/fotomaton-360-casament/"/>
   </url>
-  <url><loc>https://teamepicweddings.com/papereria.html</loc><lastmod>2026-12-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/papereria.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/papereria.html"/>
+  <url>
+    <loc>https://teamepicweddings.com/papereria-casament/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/papereria-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/papeleria-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/papereria-casament/"/>
   </url>
-  <url><loc>https://teamepicweddings.com/es/papereria.html</loc><lastmod>2026-12-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/papereria.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/papereria.html"/>
+  <url>
+    <loc>https://teamepicweddings.com/es/papeleria-boda/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/papereria-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/papeleria-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/papereria-casament/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/guies/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/es/guias/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/guies/com-triar-videograf-casament/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/com-triar-videograf-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/como-elegir-videografo-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/com-triar-videograf-casament/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/es/guias/como-elegir-videografo-boda/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/com-triar-videograf-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/como-elegir-videografo-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/com-triar-videograf-casament/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/guies/papereria-casament-llista/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/papereria-casament-llista/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/papeleria-boda-lista/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/papereria-casament-llista/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/es/guias/papeleria-boda-lista/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/papereria-casament-llista/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/papeleria-boda-lista/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/papereria-casament-llista/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/guies/fotomaton-o-360-casament/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/fotomaton-o-360-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/fotomaton-o-360-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/fotomaton-o-360-casament/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/es/guias/fotomaton-o-360-boda/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/fotomaton-o-360-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/fotomaton-o-360-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/fotomaton-o-360-casament/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/guies/calendari-organitzar-casament/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/calendari-organitzar-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/calendario-organizar-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/calendari-organitzar-casament/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/es/guias/calendario-organizar-boda/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/calendari-organitzar-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/calendario-organizar-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/calendari-organitzar-casament/"/>
   </url>
 </urlset>
