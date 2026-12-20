@@ -612,3 +612,13 @@ form select option{color:var(--ink)}
 .faq-list summary::after{content:"+";position:absolute;right:.3rem;top:50%;transform:translateY(-50%);font-family:var(--sans);font-size:1.5rem;color:var(--gold);transition:transform .25s}
 .faq-list details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 .faq-list details p{margin:0 0 1.4rem;line-height:1.7;max-width:720px}
+
+/* logo nou (20/12): fosc sobre fons clar, blanc i bronze sobre foto o fons fosc */
+.logo-h{display:block;height:46px;width:auto}
+.logo-h.blanc{display:none}
+.hero-dark .site-header:not(.solid) .logo-h.fosc{display:none}
+.hero-dark .site-header:not(.solid) .logo-h.blanc{display:block;filter:drop-shadow(0 1px 8px rgba(0,0,0,.35))}
+.site-header .logo:hover .logo-h{opacity:.8}
+.logo-h{transition:opacity .3s}
+footer .logo-img{width:170px}
+@media (max-width:860px){.logo-h{height:36px}}
