@@ -395,3 +395,24 @@
 })();
 // hora sense triar en gris (per als navegadors sense :has)
 (function () { var h = document.getElementById('hora'); if (!h) return; var f = function () { h.classList.toggle('buit', !h.value); }; h.addEventListener('change', f); f(); })();
+
+// Comptador de visites d'EPIC (sense galetes ni dades personals): pàgina, d'on ve la visita i mida de pantalla.
+// Les visites que obre l'equip des del CRM (?web=1) no compten.
+(function () {
+  try {
+    if (!/teamepicweddings\.com$/.test(location.hostname)) return;
+    if (/[?&]web=1/.test(location.search)) localStorage.setItem('epic_jo', '1');
+    if (localStorage.getItem('epic_jo')) return;
+    var nova = !sessionStorage.getItem('epic_v');
+    if (nova) {
+      var m = location.search.match(/[?&]utm_source=([^&]+)/);
+      sessionStorage.setItem('epic_v', '1');
+      sessionStorage.setItem('epic_r', document.referrer || '');
+      sessionStorage.setItem('epic_u', m ? decodeURIComponent(m[1]) : '');
+    }
+    var d = JSON.stringify({ p: location.pathname, e: nova ? 1 : 0, r: sessionStorage.getItem('epic_r') || '', u: sessionStorage.getItem('epic_u') || '', w: window.innerWidth });
+    var url = 'https://epic-crm.mitustudio10.workers.dev/api/public/visita';
+    if (navigator.sendBeacon) navigator.sendBeacon(url, d);
+    else fetch(url, { method: 'POST', body: d, keepalive: true, mode: 'no-cors' });
+  } catch (e) {}
+})();
