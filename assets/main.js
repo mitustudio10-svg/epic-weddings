@@ -54,7 +54,9 @@
     var m = /url\(["']?([^"')]+)["']?\)/.exec(hero.getAttribute('style') || '');
     if (m) {
       heroImg = document.createElement('img');
-      heroImg.className = 'hero-bg'; heroImg.alt = ''; heroImg.src = m[1];
+      var mm = /--bgm:url\(["']?([^"')]+)["']?\)/.exec(hero.getAttribute('style') || '');
+      var src = (mm && window.matchMedia('(max-width:700px)').matches) ? mm[1] : m[1];
+      heroImg.className = 'hero-bg'; heroImg.alt = ''; heroImg.src = src;
       hero.insertBefore(heroImg, hero.firstChild); hero.classList.add('js-bg');
     }
   }

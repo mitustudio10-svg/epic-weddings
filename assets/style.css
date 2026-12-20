@@ -657,3 +657,5 @@ footer .logo-img{width:170px}
 .testimoni blockquote{margin:0 0 1.2rem;font-family:var(--serif);font-size:1.15rem;line-height:1.55}
 .testimoni figcaption b{display:block;font-weight:600}.testimoni figcaption span{font-size:.85rem;opacity:.7}
 @media (max-width:980px){.testimonis-llista{grid-template-columns:1fr}}
+
+@media (max-width:700px){.hero.has-mob{background-image:var(--bgm)!important;background-position:50% 40%!important}}
