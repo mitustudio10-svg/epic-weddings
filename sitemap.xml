@@ -266,4 +266,60 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/seating-plan-boda/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/seating-plan-casament/"/>
   </url>
+  <url>
+    <loc>https://teamepicweddings.com/guies/masies-casament-girona/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/masies-casament-girona/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/masias-boda-girona/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/masies-casament-girona/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/es/guias/masias-boda-girona/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/masies-casament-girona/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/masias-boda-girona/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/masies-casament-girona/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/guies/casament-costa-brava/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/casament-costa-brava/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/boda-costa-brava/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/casament-costa-brava/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/es/guias/boda-costa-brava/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/casament-costa-brava/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/boda-costa-brava/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/casament-costa-brava/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/guies/casament-emporda/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/casament-emporda/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/boda-emporda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/casament-emporda/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/es/guias/boda-emporda/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/casament-emporda/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/boda-emporda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/casament-emporda/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/guies/casament-barcelona/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/casament-barcelona/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/boda-barcelona/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/casament-barcelona/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/es/guias/boda-barcelona/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/casament-barcelona/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/boda-barcelona/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/casament-barcelona/"/>
+  </url>
 </urlset>

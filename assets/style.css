@@ -651,3 +651,9 @@ footer .logo-img{width:170px}
 .guia-txt i{font-style:normal;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-top:auto;padding-top:.4rem}
 .guia ol{margin:0 0 1.3rem 1.4rem}
 .guia blockquote{font-family:var(--serif);font-size:1.25rem;line-height:1.5;text-align:center;background:#fff;padding:1.6rem 1.4rem;margin:1rem 0 1.6rem;border:1px solid rgba(140,115,98,.25)}
+.testimonis{padding:5rem 0;background:#fff}
+.testimonis-llista{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:2rem}
+.testimoni{margin:0;padding:1.8rem 1.6rem;border:1px solid rgba(140,115,98,.25);background:var(--cream,#f6f1ea)}
+.testimoni blockquote{margin:0 0 1.2rem;font-family:var(--serif);font-size:1.15rem;line-height:1.55}
+.testimoni figcaption b{display:block;font-weight:600}.testimoni figcaption span{font-size:.85rem;opacity:.7}
+@media (max-width:980px){.testimonis-llista{grid-template-columns:1fr}}
