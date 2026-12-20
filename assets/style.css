@@ -649,3 +649,5 @@ footer .logo-img{width:170px}
 .guia-txt small{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .guia-txt b{font-family:var(--serif);font-weight:500;font-size:1.35rem;line-height:1.2}
 .guia-txt i{font-style:normal;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-top:auto;padding-top:.4rem}
+.guia ol{margin:0 0 1.3rem 1.4rem}
+.guia blockquote{font-family:var(--serif);font-size:1.25rem;line-height:1.5;text-align:center;background:#fff;padding:1.6rem 1.4rem;margin:1rem 0 1.6rem;border:1px solid rgba(140,115,98,.25)}
