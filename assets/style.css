@@ -20,8 +20,8 @@ a{color:inherit;text-decoration:none}
 .wrap{width:min(var(--max),92vw);margin:0 auto}
 
 /* Tipografia */
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:.01em}
-h1{font-size:clamp(2.8rem,7vw,5.6rem)}
+h1,h2,h3,.titol{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:.01em}
+h1,.titol{font-size:clamp(2.8rem,7vw,5.6rem)}
 h2{font-size:clamp(2.1rem,4.5vw,3.4rem)}
 h3{font-size:1.7rem}
 .eyebrow{font-family:var(--sans);font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:400}
@@ -66,7 +66,7 @@ em.script{font-family:var(--serif);font-style:italic;color:var(--gold)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.45))}
 .hero-inner{position:relative;z-index:2;padding:140px 0 100px}
 .hero .eyebrow{color:var(--gold-soft)}
-.hero h1{margin:1.2rem 0 1.4rem}
+.hero p.titol{margin:1.2rem 0 1.4rem}
 .hero p{max-width:620px;margin:0 auto 2.4rem;font-size:1.15rem;color:rgba(255,255,255,.85)}
 .hero .actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;width:1px;height:56px;background:linear-gradient(var(--gold-soft),transparent)}
@@ -254,14 +254,14 @@ body{overflow-x:clip}
 /* Estil editorial (referències de l'Isaac): pedra càlida, taupe, títols en majúscula amb un toc cal·ligràfic */
 .section-head h2,.intro-grid h2,.cta h2{text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.15}
 .section-head .eyebrow,.intro-grid .eyebrow,.cta .eyebrow{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.02em;font-size:1.55rem;color:var(--gold)}
-.hero h1{letter-spacing:.02em}
+.hero p.titol{letter-spacing:.02em}
 .btn{letter-spacing:.2em}
 
 /* Hero de la home: la foto mana */
 .hero-photo{align-items:end;place-items:end center}
 .hero-photo::after{background:linear-gradient(180deg,rgba(14,12,11,.35) 0%,rgba(14,12,11,0) 22%,rgba(14,12,11,0) 58%,rgba(14,12,11,.6) 100%)!important}
 .hero-photo .hero-inner{padding:0 0 8vh}
-.hero-photo h1{font-size:clamp(2rem,4.2vw,3.4rem);margin:0 0 1.6rem}
+.hero-photo p.titol{font-size:clamp(2rem,4.2vw,3.4rem);margin:0 0 1.6rem}
 .hero-photo .btn{padding:.85rem 1.8rem}
 
 /* ---------- Moviment (scroll) ---------- */
@@ -434,7 +434,7 @@ form select option{color:var(--ink)}
 .logo:hover .logo-txt{color:var(--gold)}
 .hero-dark .site-header:not(.solid) .logo-txt{color:var(--white);text-shadow:0 1px 10px rgba(0,0,0,.3)}
 .hero-dark .site-header:not(.solid) .logo:hover .logo-txt{color:var(--gold-soft)}
-.hero h1 em.script{display:block;font-size:.62em;line-height:1.15;margin-top:.15em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.25)}
+.hero p.titol em.script{display:block;font-size:.62em;line-height:1.15;margin-top:.15em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.25)}
 @media (max-width:860px){.logo-txt{font-size:.82rem;letter-spacing:.22em}}
 
 /* escena de papereria amb foto real */
@@ -598,3 +598,8 @@ form select option{color:var(--ink)}
 .marca .ig:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
 .marca .ig svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
 .marca .ig svg .pt{fill:currentColor;stroke:none}
+/* SEO: el H1 és la línia petita (servei i zona); la frase gran és .titol */
+.hero h1.eyebrow{display:block;margin:0;line-height:1.5;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.hero p.titol{max-width:none;color:inherit;font-size:clamp(2.8rem,7vw,5.6rem);line-height:1.1}
+.hero-photo p.titol{font-size:clamp(2rem,4.2vw,3.4rem)}
+.hero-photo h1.eyebrow{margin:0 auto 1rem;max-width:34em;color:#fff;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 18px rgba(0,0,0,.5)}
