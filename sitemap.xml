@@ -308,4 +308,60 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/boda-barcelona/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/casament-barcelona/"/>
   </url>
+  <url>
+    <loc>https://teamepicweddings.com/guies/llista-fotos-casament/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/llista-fotos-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/lista-fotos-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/llista-fotos-casament/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/es/guias/lista-fotos-boda/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/llista-fotos-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/lista-fotos-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/llista-fotos-casament/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/guies/horari-dia-casament/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/horari-dia-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/horario-dia-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/horari-dia-casament/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/es/guias/horario-dia-boda/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/horari-dia-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/horario-dia-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/horari-dia-casament/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/guies/sortir-be-fotos-video-casament/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/sortir-be-fotos-video-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/salir-bien-fotos-video-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/sortir-be-fotos-video-casament/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/es/guias/salir-bien-fotos-video-boda/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/sortir-be-fotos-video-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/salir-bien-fotos-video-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/sortir-be-fotos-video-casament/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/guies/cancons-casament/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/cancons-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/canciones-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/cancons-casament/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/es/guias/canciones-boda/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/cancons-casament/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/canciones-boda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/cancons-casament/"/>
+  </url>
 </urlset>
