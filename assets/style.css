@@ -712,3 +712,4 @@ footer .logo-img{width:170px}
 .dos-cols.una{grid-template-columns:1fr}
 .tancament{margin-top:1.4rem;text-transform:uppercase;letter-spacing:.16em;font-size:.82rem;color:var(--gold)}
 .packs .pack{display:flex;flex-direction:column}.packs .pack .btn{margin-top:auto;align-self:center}
+.packs .pack.destacat{background:var(--sand);border:1px solid var(--gold);box-shadow:0 22px 44px -26px rgba(140,115,98,.55)}.packs .pack.destacat .tag{color:var(--gold)}
