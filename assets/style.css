@@ -676,7 +676,7 @@ footer .logo-img{width:170px}
 .pack h3{font-size:1.7rem;margin:.3rem 0 1.1rem}
 .pack ul,.dos-pro ul{margin:0;padding:0;list-style:none}
 .pack li,.dos-pro li{position:relative;padding-left:1.3rem;margin:.65rem 0;line-height:1.5}
-.pack li:before,.dos-pro li:before{content:"";position:absolute;left:0;top:.62em;width:.45rem;height:1px;background:currentColor;opacity:.6}
+.pack li:before,.dos-pro li:before{content:"";position:absolute;left:.1rem;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .extres{list-style:none;padding:0;margin:0 auto 2rem;max-width:980px;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
 .extres li{border:1px solid var(--line);padding:1rem 1.2rem;text-align:center;background:var(--ivory)}
 .dos-pro{max-width:980px;margin:0 auto;border:1px solid var(--line);padding:2.2rem 2rem;background:var(--ivory);text-align:left}
@@ -710,3 +710,4 @@ footer .logo-img{width:170px}
   .porto{columns:2;column-gap:8px}.porto-it{margin-bottom:8px}
 }
 .dos-cols.una{grid-template-columns:1fr}
+.tancament{margin-top:1.4rem;text-transform:uppercase;letter-spacing:.16em;font-size:.82rem;color:var(--gold)}
