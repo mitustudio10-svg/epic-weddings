@@ -661,3 +661,51 @@ footer .logo-img{width:170px}
 @media (max-width:700px){.hero.has-mob{background-image:var(--bgm)!important;background-position:50% 40%!important}}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* fotografia: moments, packs, extres i portfoli (22/12) */
+.moments{margin-top:3rem;text-align:center}
+.moments h3{font-size:1.35rem;margin-bottom:1.6rem}
+.moments ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}
+.moments ol:before{content:"";position:absolute;left:8%;right:8%;top:1.05rem;height:1px;background:var(--line)}
+.moments li{position:relative;padding:0 .4rem}
+.moments li i{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--ivory);border:1px solid var(--gold,#a88a5c);font-style:normal;font-size:.75rem;letter-spacing:.05em;position:relative}
+.moments li span{display:block;margin-top:.7rem;font-size:.9rem;line-height:1.35}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:980px;margin:0 auto}
+.pack{border:1px solid var(--line);padding:2.2rem 2rem;background:#fff}
+.pack.destacat{border-color:var(--ink);box-shadow:0 18px 40px -28px rgba(0,0,0,.45)}
+.pack h3{font-size:1.7rem;margin:.3rem 0 1.1rem}
+.pack ul,.dos-pro ul{margin:0;padding:0;list-style:none}
+.pack li,.dos-pro li{position:relative;padding-left:1.3rem;margin:.65rem 0;line-height:1.5}
+.pack li:before,.dos-pro li:before{content:"";position:absolute;left:0;top:.62em;width:.45rem;height:1px;background:currentColor;opacity:.6}
+.extres{list-style:none;padding:0;margin:0 auto 2rem;max-width:980px;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.extres li{border:1px solid var(--line);padding:1rem 1.2rem;text-align:center;background:var(--ivory)}
+.dos-pro{max-width:980px;margin:0 auto;border:1px solid var(--line);padding:2.2rem 2rem;background:#fff}
+.dos-pro h3{font-size:1.5rem;margin:.3rem 0 .4rem}
+.dos-cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1rem}
+.dos-cols h4{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .4rem}
+.porto-filtres{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-bottom:2rem}
+.porto-filtres button{font:inherit;border:1px solid var(--line);background:none;padding:.55rem 1.2rem;font-size:.82rem;letter-spacing:.08em;color:var(--ink);cursor:pointer;transition:.25s}
+.porto-filtres button:hover{border-color:var(--ink)}
+.porto-filtres button.on{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.porto{columns:3 260px;column-gap:12px;transition:opacity .22s}
+.porto.canvi{opacity:0}
+.porto-it{margin:0 0 12px;break-inside:avoid;overflow:hidden;cursor:zoom-in;animation:porto-in .5s ease both}
+.porto-it.amaga{display:none}
+.porto-it img{display:block;width:100%;height:auto;transition:transform .6s ease,filter .4s}
+.porto-it:hover img{transform:scale(1.04)}
+@keyframes porto-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.porto-lb{position:fixed;inset:0;z-index:999;background:rgba(14,12,10,.94);display:flex;align-items:center;justify-content:center}
+.porto-lb[hidden]{display:none}
+.porto-lb img{max-width:90vw;max-height:88vh;object-fit:contain}
+.porto-lb button{position:absolute;background:none;border:0;color:#fff;font-size:2.6rem;line-height:1;cursor:pointer;padding:1rem;opacity:.8}
+.porto-lb button:hover{opacity:1}
+.porto-lb .lb-x{top:.5rem;right:1rem}
+.porto-lb .lb-ant{left:.5rem;top:50%;transform:translateY(-50%)}
+.porto-lb .lb-seg{right:.5rem;top:50%;transform:translateY(-50%)}
+@media (max-width:860px){
+  .moments ol{grid-template-columns:repeat(3,1fr);row-gap:1.6rem}
+  .moments ol:before{display:none}
+  .packs,.dos-cols{grid-template-columns:1fr}
+  .extres{grid-template-columns:1fr 1fr}
+  .porto{columns:2;column-gap:8px}.porto-it{margin-bottom:8px}
+}
