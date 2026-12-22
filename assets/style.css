@@ -671,7 +671,7 @@ footer .logo-img{width:170px}
 .moments li i{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--ivory);border:1px solid var(--gold,#a88a5c);font-style:normal;font-size:.75rem;letter-spacing:.05em;position:relative}
 .moments li span{display:block;margin-top:.7rem;font-size:.9rem;line-height:1.35}
 .packs{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:980px;margin:0 auto}
-.pack{border:1px solid var(--line);padding:2.2rem 2rem;background:#fff}
+.pack{border:1px solid var(--line);padding:2.2rem 2rem;background:#fff;text-align:left}
 .pack.destacat{border-color:var(--ink);box-shadow:0 18px 40px -28px rgba(0,0,0,.45)}
 .pack h3{font-size:1.7rem;margin:.3rem 0 1.1rem}
 .pack ul,.dos-pro ul{margin:0;padding:0;list-style:none}
@@ -679,7 +679,7 @@ footer .logo-img{width:170px}
 .pack li:before,.dos-pro li:before{content:"";position:absolute;left:0;top:.62em;width:.45rem;height:1px;background:currentColor;opacity:.6}
 .extres{list-style:none;padding:0;margin:0 auto 2rem;max-width:980px;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
 .extres li{border:1px solid var(--line);padding:1rem 1.2rem;text-align:center;background:var(--ivory)}
-.dos-pro{max-width:980px;margin:0 auto;border:1px solid var(--line);padding:2.2rem 2rem;background:#fff}
+.dos-pro{max-width:980px;margin:0 auto;border:1px solid var(--line);padding:2.2rem 2rem;background:#fff;text-align:left}
 .dos-pro h3{font-size:1.5rem;margin:.3rem 0 .4rem}
 .dos-cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1rem}
 .dos-cols h4{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .4rem}
