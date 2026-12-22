@@ -679,7 +679,7 @@ footer .logo-img{width:170px}
 .pack li:before,.dos-pro li:before{content:"";position:absolute;left:0;top:.62em;width:.45rem;height:1px;background:currentColor;opacity:.6}
 .extres{list-style:none;padding:0;margin:0 auto 2rem;max-width:980px;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
 .extres li{border:1px solid var(--line);padding:1rem 1.2rem;text-align:center;background:var(--ivory)}
-.dos-pro{max-width:980px;margin:0 auto;border:1px solid var(--line);padding:2.2rem 2rem;background:#fff;text-align:left}
+.dos-pro{max-width:980px;margin:0 auto;border:1px solid var(--line);padding:2.2rem 2rem;background:var(--ivory);text-align:left}
 .dos-pro h3{font-size:1.5rem;margin:.3rem 0 .4rem}
 .dos-cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1rem}
 .dos-cols h4{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .4rem}
