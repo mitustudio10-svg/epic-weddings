@@ -709,3 +709,4 @@ footer .logo-img{width:170px}
   .extres{grid-template-columns:1fr 1fr}
   .porto{columns:2;column-gap:8px}.porto-it{margin-bottom:8px}
 }
+.dos-cols.una{grid-template-columns:1fr}
