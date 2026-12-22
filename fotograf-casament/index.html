@@ -24,7 +24,7 @@ if (/[?&]web=1/.test(location.search)) sessionStorage.setItem('epic_web', '1'); 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=202612221625">
+<link rel="stylesheet" href="/assets/style.css?v=202612221630">
 <link rel="canonical" href="https://teamepicweddings.com/fotograf-casament/">
 <link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/fotograf-casament/">
 <link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/fotografo-boda/">
@@ -78,7 +78,7 @@ if (/[?&]web=1/.test(location.search)) sessionStorage.setItem('epic_web', '1'); 
     </div>
     <div class="moments reveal">
       <h3>Moments que s'inclouen</h3>
-      <ol><li><i>01</i><span>Canvi de vestuari dels nuvis</span></li><li><i>02</i><span>Arribada dels convidats</span></li><li><i>03</i><span>Cerimònia</span></li><li><i>04</i><span>Aperitiu</span></li><li><i>05</i><span>Banquet</span></li><li><i>06</i><span>Primers 30 minuts de festa</span></li></ol>
+      <ol><li><i>01</i><span>Canvi de vestuari dels nuvis</span></li><li><i>02</i><span>Arribada dels convidats</span></li><li><i>03</i><span>Cerimònia</span></li><li><i>04</i><span>Fotos de parella</span></li><li><i>05</i><span>Aperitiu</span></li><li><i>06</i><span>Banquet</span></li><li><i>07</i><span>Primers 30 minuts de festa</span></li></ol>
     </div>
   </div>
 </section>
@@ -121,7 +121,7 @@ if (/[?&]web=1/.test(location.search)) sessionStorage.setItem('epic_web', '1'); 
       <span class="eyebrow">Portfoli</span>
       <h2>Alguns casaments</h2>
     </div>
-    <div class="porto-filtres reveal" role="group"><button type="button" data-f="tots" class="on" aria-pressed="true">Tots</button><button type="button" data-f="prep" aria-pressed="false">Preparatius</button><button type="button" data-f="cer" aria-pressed="false">Cerimònia</button><button type="button" data-f="par" aria-pressed="false">Parella</button><button type="button" data-f="fes" aria-pressed="false">Festa</button></div>
+    <div class="porto-filtres reveal" role="group"><button type="button" data-f="prep" aria-pressed="false">Preparatius</button><button type="button" data-f="cer" aria-pressed="false">Cerimònia</button><button type="button" data-f="par" aria-pressed="false">Parella</button><button type="button" data-f="fes" aria-pressed="false">Festa</button></div>
     <div class="porto">
       <figure class="porto-it" data-cat="prep"><img src="/assets/img/sonia/sonia-16.jpg" alt="Núvia amb vestit llarg al costat d'un finestral" loading="lazy"></figure>
       <figure class="porto-it" data-cat="prep"><img src="/assets/img/sonia/sonia-15.jpg" alt="Núvia mirant el vestit penjat" loading="lazy"></figure>
@@ -149,7 +149,7 @@ if (/[?&]web=1/.test(location.search)) sessionStorage.setItem('epic_web', '1'); 
 <script>
 (function(){var w=document.querySelector('.porto'),bs=document.querySelectorAll('.porto-filtres button'),lb=document.querySelector('.porto-lb'),li=lb.querySelector('img'),cur=0;
 function vis(){return [].filter.call(w.children,function(f){return !f.classList.contains('amaga')})}
-bs.forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;bs.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});w.classList.add('canvi');setTimeout(function(){[].forEach.call(w.children,function(it){it.classList.toggle('amaga',f!=='tots'&&it.dataset.cat!==f)});w.classList.remove('canvi')},220)})});
+bs.forEach(function(b){b.addEventListener('click',function(){var f=b.classList.contains('on')?'tots':b.dataset.f;bs.forEach(function(x){var on=x===b&&f!=='tots';x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});w.classList.add('canvi');setTimeout(function(){[].forEach.call(w.children,function(it){it.classList.toggle('amaga',f!=='tots'&&it.dataset.cat!==f)});w.classList.remove('canvi')},220)})});
 function obre(i){var v=vis();cur=(i+v.length)%v.length;var im=v[cur].querySelector('img');li.src=im.src;li.alt=im.alt;lb.hidden=false;document.body.style.overflow='hidden'}
 function tanca(){lb.hidden=true;document.body.style.overflow=''}
 w.addEventListener('click',function(e){var f=e.target.closest('.porto-it');if(f)obre(vis().indexOf(f))});

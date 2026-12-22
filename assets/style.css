@@ -665,7 +665,7 @@ footer .logo-img{width:170px}
 /* fotografia: moments, packs, extres i portfoli (22/12) */
 .moments{margin-top:3rem;text-align:center}
 .moments h3{font-size:1.35rem;margin-bottom:1.6rem}
-.moments ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}
+.moments ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(7,1fr);gap:0;position:relative}
 .moments ol:before{content:"";position:absolute;left:8%;right:8%;top:1.05rem;height:1px;background:var(--line)}
 .moments li{position:relative;padding:0 .4rem}
 .moments li i{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--ivory);border:1px solid var(--gold,#a88a5c);font-style:normal;font-size:.75rem;letter-spacing:.05em;position:relative}
@@ -703,7 +703,7 @@ footer .logo-img{width:170px}
 .porto-lb .lb-ant{left:.5rem;top:50%;transform:translateY(-50%)}
 .porto-lb .lb-seg{right:.5rem;top:50%;transform:translateY(-50%)}
 @media (max-width:860px){
-  .moments ol{grid-template-columns:repeat(3,1fr);row-gap:1.6rem}
+  .moments ol{grid-template-columns:repeat(4,1fr);row-gap:1.6rem}
   .moments ol:before{display:none}
   .packs,.dos-cols{grid-template-columns:1fr}
   .extres{grid-template-columns:1fr 1fr}
