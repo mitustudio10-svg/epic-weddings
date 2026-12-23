@@ -726,3 +726,12 @@ footer .logo-img{width:170px}
 .gallery.g9 .ph:nth-child(1){grid-column:span 1!important;grid-row:span 1!important}
 }
 .packs.noo .pack p{margin-bottom:1.8rem}
+
+/* taules de les guies (espais, mesos) */
+.guia h3{font-size:1.25rem;margin:1.6rem 0 .5rem}
+.guia .taula{overflow-x:auto;margin:0 0 1.4rem}
+.guia table{width:100%;border-collapse:collapse;font-size:.95rem}
+.guia th{text-align:left;font-weight:400;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:.5rem .8rem .5rem 0;border-bottom:1px solid var(--gold)}
+.guia td{padding:.55rem .8rem .55rem 0;border-bottom:1px solid rgba(140,115,98,.25);vertical-align:top;line-height:1.4}
+.guia td b{font-weight:400}
+@media(max-width:600px){.guia table{font-size:.86rem}.guia th{letter-spacing:.06em}.guia td,.guia th{padding-right:.5rem}}
