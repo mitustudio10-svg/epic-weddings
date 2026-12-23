@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://teamepicweddings.com/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/"/>
   </url>
   <url>
     <loc>https://teamepicweddings.com/es/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/"/>
@@ -363,5 +363,19 @@
     <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/cancons-casament/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/canciones-boda/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/guies/cancons-casament/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/ball-nupcial/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/ball-nupcial/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/baile-nupcial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/ball-nupcial/"/>
+  </url>
+  <url>
+    <loc>https://teamepicweddings.com/es/baile-nupcial/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/ball-nupcial/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/baile-nupcial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teamepicweddings.com/ball-nupcial/"/>
   </url>
 </urlset>

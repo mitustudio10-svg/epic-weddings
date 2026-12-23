@@ -160,7 +160,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 .pack h3{margin-bottom:.6rem}
 .pack ul{list-style:none;color:var(--muted);margin:1rem 0 1.6rem}
 .pack li{padding:.3rem 0}
-.others{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.others{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
 .others a{background:var(--white);padding:2rem;display:block;transition:background .3s}
 .others a:hover{background:var(--ink);color:var(--ivory)}
 .others .eyebrow{display:block;margin-bottom:.5rem}
@@ -207,13 +207,16 @@ footer a:hover{color:var(--ivory)}
   .services,.team{grid-template-columns:repeat(2,1fr)}
   .offer,.others{grid-template-columns:1fr 1fr}
 }
-@media (max-width:760px){
+/* Amb cinc serveis el menú ja no hi cap en una línia a les tauletes: passa a desplegable */
+@media (max-width:1180px){
   .menu-toggle{display:block}
   .nav ul{position:fixed;inset:78px 0 auto 0;background:var(--ivory);flex-direction:column;gap:0;padding:1rem 0 2rem;transform:translateY(-130%);transition:transform .4s;box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
   .nav ul.open{transform:none}
   .nav ul li{width:100%;text-align:center}
   .nav ul a{display:block;padding:1rem 0;color:var(--ink)!important}
   .nav ul .btn{display:inline-block;margin-top:.8rem;border-color:var(--ink)!important}
+}
+@media (max-width:760px){
   .services,.team,.steps,.split,.intro-grid,.contact,.offer,.packs,.others,.foot{grid-template-columns:1fr}
   .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
   .gallery .ph{grid-column:span 1!important;grid-row:span 1!important}
@@ -331,7 +334,7 @@ body{overflow-x:clip}
 .pack,.pack.featured{background:none;border:0;border-top:1px solid var(--line);box-shadow:none;padding:2.2rem 0 0}
 .pack.featured{border-top-color:var(--gold)}
 .pack h3{text-transform:uppercase;letter-spacing:.05em}
-.others{gap:0 3.5rem}
+.others{gap:0 2.4rem}
 .others a{background:none;padding:1.8rem 0;border-top:1px solid var(--line)}
 .others a:hover{background:none;color:var(--gold)}
 .others h3{text-transform:uppercase;letter-spacing:.05em;font-size:1.35rem}
@@ -711,5 +714,5 @@ footer .logo-img{width:170px}
 }
 .dos-cols.una{grid-template-columns:1fr}
 .tancament{margin-top:1.4rem;text-transform:uppercase;letter-spacing:.16em;font-size:.82rem;color:var(--gold)}
-.packs .pack{display:flex;flex-direction:column}.packs .pack .btn{margin-top:auto;align-self:center}
+.packs .pack{display:flex;flex-direction:column}.packs .pack ul{margin-bottom:1.8rem}.packs .pack .btn{margin-top:auto;align-self:center}
 .packs .pack.destacat{background:var(--sand);border:1px solid var(--gold);box-shadow:0 22px 44px -26px rgba(140,115,98,.55)}.packs .pack.destacat .tag{color:var(--gold)}
