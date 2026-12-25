@@ -71,7 +71,13 @@
     box.classList.add('zoomable'); zooms.push(box);
   });
 
-  var frase = document.querySelector('.tour .cap');
+  var frase = document.querySelector('.tour .cap');       // la frase dels anells passa de difuminada a nítida un sol cop, sense moure's
+  if (frase && !calm && 'IntersectionObserver' in window) {
+    frase.classList.add('difumina');
+    new IntersectionObserver(function (es, ob) {
+      if (es[0].isIntersecting) { frase.classList.add('nitida'); ob.disconnect(); }
+    }, { threshold: 0.6 }).observe(frase);
+  }
   var ticking = false;
   function frame() {
     ticking = false;
@@ -81,11 +87,6 @@
       var h = clamp(-r.top / r.height);
       heroImg.style.transform = 'scale(' + (1 + h * 0.18) + ')';
       if (heroInner) { heroInner.style.opacity = 1 - h * 1.6; heroInner.style.transform = 'translateY(' + (h * -60) + 'px)'; }
-    }
-    if (frase && !calm) {                       // la frase dels anells apareix i puja una mica en baixar; la foto no es mou
-      var fr = frase.parentNode.getBoundingClientRect(), e = fr.top / fr.height;   // 1 = encara a sota, 0 = plena pantalla
-      frase.style.opacity = clamp((0.55 - e) / 0.45).toFixed(3);
-      frase.style.transform = 'translateY(' + (Math.max(-0.5, Math.min(1, e)) * 110).toFixed(1) + 'px)';
     }
     if (!calm) zooms.forEach(function (box) {
       var r = box.getBoundingClientRect();
