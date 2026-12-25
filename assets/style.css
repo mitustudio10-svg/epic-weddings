@@ -795,3 +795,5 @@ section.puja{padding-top:clamp(0px,1.5vw,20px)}
 #contacte + #casaments{padding-top:clamp(0px,1.5vw,20px)}
 .tour .cap{bottom:23vh}
 @media (min-width:761px) and (orientation:landscape){.tour .cap{bottom:29vh}.tour .scene img{object-position:50% 65%}}
+/* contacte al mòbil: més aire als costats */
+@media (max-width:700px){#contacte .wrap{padding-left:8px;padding-right:8px}#contacte .info{padding:0 8px}}
