@@ -792,3 +792,4 @@ section.puja{padding-top:clamp(0px,1.5vw,20px)}
 .extres-foto .wrap>*{width:100%}
 .extres-foto .section-head h2{color:var(--ink)}.extres-foto .section-head .lead{color:var(--muted)}.extres-foto .section-head .eyebrow{color:var(--gold)}
 }
+#contacte + #casaments{padding-top:clamp(0px,1.5vw,20px)}
