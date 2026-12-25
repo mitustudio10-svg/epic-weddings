@@ -20,10 +20,9 @@ if (/[?&]web=1/.test(location.search)) sessionStorage.setItem('epic_web', '1'); 
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=202612251500">
+<link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=202612260006">
 <link rel="canonical" href="https://teamepicweddings.com/guies/pellicula-trailer-reels-video-casament/">
 <link rel="alternate" hreflang="ca" href="https://teamepicweddings.com/guies/pellicula-trailer-reels-video-casament/">
 <link rel="alternate" hreflang="es" href="https://teamepicweddings.com/es/guias/pelicula-trailer-reels-video-boda/">
@@ -45,7 +44,8 @@ if (/[?&]web=1/.test(location.search)) sessionStorage.setItem('epic_web', '1'); 
   </nav>
 </header>
 
-<section class="hero short has-img" style="background-image:url('/assets/img/izako/izako-02.jpg');background-position:50% 40%">
+<section class="hero short has-img js-bg">
+  <picture><source media="(max-width:700px)" srcset="/assets/img/dalt/izako-02-m.webp" type="image/webp"><source srcset="/assets/img/dalt/izako-02.webp" type="image/webp"><img class="hero-bg" src="/assets/img/izako/izako-02.jpg" alt="" fetchpriority="high"></picture>
   <div class="hero-inner wrap">
     <span class="eyebrow">Guia · Vídeo</span>
     <h1 class="titol-guia">Pel·lícula, tràiler o reels: quin vídeo de casament triar</h1>
@@ -125,6 +125,6 @@ if (/[?&]web=1/.test(location.search)) sessionStorage.setItem('epic_web', '1'); 
   <div class="wrap copy"><span>© <span id="any">2026</span> EPIC Weddings</span><span>Ball nupcial amb professionals de <a href="https://mitustudio.es/">MITU Studio</a></span><span>Fet amb amor per a casaments</span></div>
 </footer>
 
-<script src="/assets/main.js?v=202612251755"></script>
+<script src="/assets/main.js?v=202612260006"></script>
 </body>
 </html>

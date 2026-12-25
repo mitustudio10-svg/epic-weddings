@@ -50,7 +50,8 @@
   // La foto del hero passa a ser una <img> per poder-hi fer zoom
   var hero = document.querySelector('.hero.has-img');
   var heroImg = null, heroInner = hero && hero.querySelector('.hero-inner');
-  if (hero) {
+  if (hero) heroImg = hero.querySelector('.hero-bg');     // ja ve escrita a l'HTML perquè es carregui abans
+  if (hero && !heroImg) {
     var m = /url\(["']?([^"')]+)["']?\)/.exec(hero.getAttribute('style') || '');
     if (m) {
       heroImg = document.createElement('img');
@@ -60,6 +61,18 @@
       if (hero.dataset.pos) heroImg.style.objectPosition = hero.dataset.pos;
       hero.insertBefore(heroImg, hero.firstChild); hero.classList.add('js-bg');
     }
+  }
+
+  // Els vídeos es baixen i es reprodueixen només quan s'hi arriba
+  var vids = [].slice.call(document.querySelectorAll('video[data-auto]'));
+  if (vids.length) {
+    var engega = function (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if ('IntersectionObserver' in window) {
+      var ojo = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) engega(e.target); else e.target.pause(); });
+      }, { rootMargin: '150px 0px' });
+      vids.forEach(function (v) { ojo.observe(v); });
+    } else vids.forEach(engega);
   }
 
   // Zoom suau a les fotos de la resta de la pàgina
