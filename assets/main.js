@@ -76,7 +76,7 @@
     frase.classList.add('difumina');
     new IntersectionObserver(function (es, ob) {
       if (es[0].isIntersecting) { frase.classList.add('nitida'); ob.disconnect(); }
-    }, { threshold: 0.6 }).observe(frase);
+    }, { threshold: 0.15 }).observe(frase);
   }
   var ticking = false;
   function frame() {
