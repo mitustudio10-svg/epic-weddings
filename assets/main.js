@@ -62,13 +62,6 @@
     }
   }
 
-  // Tour del dia
-  var tour = document.querySelector('.tour');
-  var scenes = tour ? tour.querySelectorAll('.scene') : [];
-  var caps = tour ? tour.querySelectorAll('.cap') : [];
-  var dots = tour ? tour.querySelectorAll('.tour-dots i') : [];
-  var dotsBox = tour && tour.querySelector('.tour-dots');
-
   // Zoom suau a les fotos de la resta de la pàgina
   var zooms = [];
   // (desactivat: tant de zoom cansava; les fotos ara només apareixen amb el fos de .reveal)
@@ -87,33 +80,6 @@
       var h = clamp(-r.top / r.height);
       heroImg.style.transform = 'scale(' + (1 + h * 0.18) + ')';
       if (heroInner) { heroInner.style.opacity = 1 - h * 1.6; heroInner.style.transform = 'translateY(' + (h * -60) + 'px)'; }
-    }
-    if (tour) {
-      var tr = tour.getBoundingClientRect();
-      var p = clamp(-tr.top / Math.max(1, tr.height - vh));
-      var n = scenes.length, seg = p * n, cur = Math.min(n - 1, Math.floor(seg));
-      for (var i = 0; i < n; i++) {
-        var t = seg - i;                          // 0..1 dins l'escena
-        var inn = i === 0 ? 1 : clamp((t + 0.22) / 0.22);   // entra fent fos
-        scenes[i].style.opacity = inn;
-        var img = scenes[i].firstElementChild;
-        if (!calm) {
-          var s;
-          if (i === 0) s = 1 + 0.18 * clamp(t);            // zoom suau, com el de la portada
-          else if (scenes[i].classList.contains('paper')) s = 0.92 + 0.08 * ease(clamp((t + 0.22) / 0.8));
-          else s = 1;                                                     // les altres escenes, sense zoom
-          img.style.transform = 'scale(' + s + ')';
-        }
-        var c = caps[i];
-        if (c) {
-          var a = Math.min(clamp((t - 0.08) / 0.15), clamp((0.78 - t) / 0.12));
-          if (i === n - 1) a = clamp((t - 0.08) / 0.15);
-          c.style.opacity = a;
-          c.style.transform = 'translateY(' + ((1 - a) * 18) + 'px)';
-        }
-      }
-      dots.forEach(function (d, k) { d.classList.toggle('on', k === cur); });
-      if (dotsBox) dotsBox.classList.toggle('dark', scenes[cur] && scenes[cur].classList.contains('paper'));
     }
     if (!calm) zooms.forEach(function (box) {
       var r = box.getBoundingClientRect();

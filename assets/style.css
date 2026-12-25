@@ -554,7 +554,8 @@ form select option{color:var(--ink)}
 .marcs .ex,.ex-avis,#form-casament .form-ajuda,.pk-card ul{font-family:var(--sans)}
 
 /* ---------- Tour: només els anells; després, el dia en lateral ---------- */
-.tour{height:180vh}
+/* foto dels anells: quieta, amb la frase sempre visible (25/12/2026) */
+.tour{height:auto}.tour-pin{position:relative}.tour .scene,.tour .scene img{will-change:auto}.tour .cap{opacity:1;will-change:auto}
 .dia-lat{position:relative;background:#0e0c0b;color:var(--white);padding:0}
 .lat-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:5vh}
 .lat-cap .eyebrow{color:var(--gold-soft)}
@@ -753,3 +754,4 @@ footer .logo-img{width:170px}
 .portada .hero-inner{padding-bottom:7vh}
 .portada h1.eyebrow{max-width:36em;text-wrap:balance}
 @media(max-width:700px){.portada::after{background:linear-gradient(180deg,rgba(14,12,11,.58) 0%,rgba(14,12,11,0) 24%,rgba(14,12,11,0) 46%,rgba(14,12,11,.5) 66%,rgba(14,12,11,.78) 100%)!important}.portada .hero-inner{padding-bottom:9vh}}
+.tour .cap h2{text-wrap:balance}
