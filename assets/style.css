@@ -797,3 +797,5 @@ section.puja{padding-top:clamp(0px,1.5vw,20px)}
 @media (min-width:761px) and (orientation:landscape){.tour .cap{bottom:29vh}.tour .scene img{object-position:50% 65%}}
 /* contacte al mòbil: més aire als costats */
 @media (max-width:700px){#contacte .wrap{padding-left:8px;padding-right:8px}#contacte .info{padding:0 8px}}
+/* serveis a l ordinador: fotos verticals 4:5, com al mòbil; columnes iguals perquè càpiguen senceres a la pantalla */
+@media (min-width:761px){.service,.service:nth-child(even){grid-template-columns:1fr 1fr}.service .ph{aspect-ratio:4/5}}
