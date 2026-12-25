@@ -55,7 +55,7 @@
     if (m) {
       heroImg = document.createElement('img');
       var mm = /--bgm:url\(["']?([^"')]+)["']?\)/.exec(hero.getAttribute('style') || '');
-      var src = (mm && window.matchMedia('(max-width:700px)').matches) ? mm[1] : m[1];
+      var src = (mm && window.matchMedia('(max-width:700px),(max-width:1100px) and (orientation:portrait)').matches) ? mm[1] : m[1];
       heroImg.className = 'hero-bg'; heroImg.alt = ''; heroImg.src = src;
       if (hero.dataset.pos) heroImg.style.objectPosition = hero.dataset.pos;
       hero.insertBefore(heroImg, hero.firstChild); hero.classList.add('js-bg');
@@ -99,7 +99,7 @@
         var img = scenes[i].firstElementChild;
         if (!calm) {
           var s;
-          if (i === 0) s = 1 + 2.4 * ease(clamp(t / 1.05));            // capbussada als anells
+          if (i === 0) s = 1 + 0.18 * clamp(t);            // zoom suau, com el de la portada
           else if (scenes[i].classList.contains('paper')) s = 0.92 + 0.08 * ease(clamp((t + 0.22) / 0.8));
           else s = 1;                                                     // les altres escenes, sense zoom
           img.style.transform = 'scale(' + s + ')';
