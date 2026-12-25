@@ -113,6 +113,65 @@
   window.addEventListener('scroll', req, { passive: true });
   window.addEventListener('resize', req);
   frame();
+  // ...i també es pot passar amb el dit (o arrossegant amb el ratolí): el moviment lateral es tradueix en scroll de la pàgina
+  if (lat && !calmLat) (function () {
+    var pin = lat.querySelector('.lat-pin'), meta = null, viu = 0, x0 = 0, y0 = 0, p0 = 0, xs = [], agafat = false, meu = false;
+    pin.style.touchAction = 'pan-y'; pin.style.cursor = 'grab'; pin.style.userSelect = pin.style.webkitUserSelect = 'none';
+    var dalt = function () { return lat.getBoundingClientRect().top + window.scrollY; };
+    var tram = function () { return Math.max(1, lat.offsetHeight - window.innerHeight); };
+    var dist = function () { return Math.max(1, tira.scrollWidth - window.innerWidth); };
+    var ara = function () { return clamp((window.scrollY - dalt()) / tram()) * dist(); };
+    var pos = 0, tAbans = 0;
+    var va = function (t) {      // s'acosta al destí amb suavitat, igual de ràpid a 60 que a 120 Hz
+      viu = 0; if (meta === null) return;
+      var fi = dalt() + clamp(meta / dist()) * tram(), dt = tAbans ? Math.min(60, t - tAbans) : 16; tAbans = t;
+      pos += (fi - pos) * (1 - Math.exp(-dt / (meu ? 22 : 110)));
+      var ja = Math.abs(fi - pos) < 0.6; if (ja) pos = fi;
+      window.scrollTo({ top: pos, behavior: 'instant' });
+      if (ja && !meu) { meta = null; return; }
+      viu = requestAnimationFrame(va);
+    };
+    var cap = function (x) { meta = Math.max(0, Math.min(dist(), x)); if (!viu) { pos = window.scrollY; tAbans = 0; viu = requestAnimationFrame(va); } };
+    var atura = function () { meta = null; if (viu) cancelAnimationFrame(viu); viu = 0; };
+    pin.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    pin.addEventListener('pointerdown', function (e) {
+      if (!e.isPrimary || e.button) return;
+      atura(); agafat = true; meu = false; x0 = e.clientX; y0 = e.clientY; xs = [];
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!agafat || !e.isPrimary) return;
+      var dx = e.clientX - x0;
+      if (!meu) {
+        if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(e.clientY - y0)) return;
+        meu = true; p0 = ara(); x0 = e.clientX; dx = 0; pin.style.cursor = 'grabbing';
+      }
+      xs.push([e.timeStamp, e.clientX]); if (xs.length > 6) xs.shift();
+      cap(p0 - dx);
+    });
+    var deixa = function (e) {
+      if (!agafat || !e.isPrimary) return;
+      agafat = false; if (!meu) return;
+      meu = false; pin.style.cursor = 'grab';
+      var a = xs[0], z = xs[xs.length - 1], v = z && z[0] > a[0] && e.timeStamp - z[0] < 80 ? (z[1] - a[1]) / (z[0] - a[0]) : 0;
+      var on = p0 - ((z ? z[1] : x0) - x0) - v * 220;
+      if (window.innerWidth <= 760) {      // al mòbil, sempre queda una foto centrada
+        var t = tira.getBoundingClientRect().left, millor = null, c0 = tira.querySelectorAll('.lat-card'), pas = c0[1].offsetLeft - c0[0].offsetLeft;
+        on = Math.max(p0 - pas, Math.min(p0 + pas, on));      // una foto per gest
+        c0.forEach(function (c) {
+          var r = c.getBoundingClientRect(), q = Math.max(0, Math.min(dist(), r.left - t + r.width / 2 - window.innerWidth / 2));
+          if (millor === null || Math.abs(q - on) < Math.abs(millor - on)) millor = q;
+        });
+        on = millor;
+      }
+      cap(on);
+    };
+    window.addEventListener('pointerup', deixa); window.addEventListener('pointercancel', deixa);
+    window.addEventListener('wheel', atura, { passive: true });
+    pin.addEventListener('wheel', function (e) {      // gest lateral del trackpad
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); cap(ara() + e.deltaX);
+    }, { passive: false });
+  })();
 
 
   // ---------- Dies amb serveis ja reservats (del CRM): el calendari els marca i el formulari no els deixa triar ----------
