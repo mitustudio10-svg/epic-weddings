@@ -807,3 +807,7 @@ section.puja{padding-top:clamp(0px,1.5vw,20px)}
 @media (max-width:700px){#contacte .wrap{padding-left:8px;padding-right:8px}#contacte .info{padding:0 8px}}
 /* serveis a l ordinador: fotos verticals 4:5, com al mòbil; columnes iguals perquè càpiguen senceres a la pantalla */
 @media (min-width:761px){.service,.service:nth-child(even){grid-template-columns:1fr 1fr}.service .ph{aspect-ratio:4/5}}
+
+/* ball nupcial: tres opcions (26/12/2026) */
+.packs.tres{grid-template-columns:repeat(3,1fr);max-width:1180px}
+@media (max-width:1000px){.packs.tres{grid-template-columns:1fr;max-width:560px}}
