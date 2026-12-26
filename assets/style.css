@@ -811,3 +811,19 @@ section.puja{padding-top:clamp(0px,1.5vw,20px)}
 /* ball nupcial: tres opcions (26/12/2026) */
 .packs.tres{grid-template-columns:repeat(3,1fr);max-width:1180px}
 @media (max-width:1000px){.packs.tres{grid-template-columns:1fr;max-width:560px}}
+
+/* packs iguals a totes les pàgines: els normals en blanc i el Premium més fosc (26/12/2026) */
+.packs .pack,.alt .packs .pack{background:#fff;border:1px solid var(--line)}
+.packs .pack.destacat,.alt .packs .pack.destacat{background:#D6C8B8;border-color:var(--gold);box-shadow:0 26px 48px -24px rgba(90,70,54,.6)}
+.packs .pack.destacat .tag,.packs .pack.destacat li{color:var(--ink)}
+.packs .pack.destacat li:before{background:var(--ink)}
+.packs .pack.destacat .btn.gold{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.packs .pack.destacat .btn.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+
+/* serveis addicionals sobre la foto: caixes fosques i transparents, sense tallar-la (26/12/2026) */
+@media (min-width:901px){
+.extres-foto .extres li,.extres-foto .dos-pro{background:rgba(20,22,16,.42);border:1px solid rgba(255,255,255,.24);color:#fff;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.extres-foto .extres li{display:grid;place-items:center}
+.extres-foto .dos-pro h3,.extres-foto .dos-pro h4,.extres-foto .dos-pro p,.extres-foto .dos-pro li,.extres-foto .dos-pro .tag{color:#fff}
+.extres-foto .dos-pro li:before{background:var(--gold-soft)}
+}
